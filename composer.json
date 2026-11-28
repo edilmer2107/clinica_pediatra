@@ -11,7 +11,9 @@
         "laravel/framework": "^13.17",
         "laravel/tinker": "^3.0",
         "phpoffice/phpspreadsheet": "^5.12",
-        "spatie/laravel-permission": "^8.5"
+        "spatie/laravel-permission": "^8.5",
+        "symfony/brevo-mailer": "^7.4",
+        "symfony/http-client": "^7.4"
     },
     "require-dev": {
         "fakerphp/faker": "^1.23",

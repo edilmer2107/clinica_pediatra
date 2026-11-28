@@ -6,6 +6,7 @@
 return [
     'General' => [
         ['Panel principal', 'dashboard', null, 'dashboard'],
+        ['Manual de usuario', 'ayuda.manual', null, 'ayuda.*'],
     ],
     'Pacientes' => [
         ['Pacientes', 'pacientes.index', 'pacientes.ver', 'pacientes.*'],

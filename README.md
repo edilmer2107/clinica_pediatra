@@ -3,7 +3,7 @@
 Sistema web para la gestión de una clínica pediátrica con farmacia integrada, desarrollado como
 trabajo final del curso **Prueba y Calidad de Software** — Universidad Nacional Toribio Rodríguez de Mendoza de Amazonas.
 
-**Versión evaluada:** 1.0.0
+**Versión evaluada:** 1.0.1
 
 ## Tecnologías
 
@@ -57,10 +57,19 @@ Contraseña para todos: `Clinica2026!`
 
 > Todos los pacientes, tutores y datos clínicos son **ficticios** y se generan con los seeders.
 
-## Pasarela SMS
+## Notificaciones (correo y SMS)
 
-Por defecto los SMS se simulan (`SMS_DRIVER=log`). Para enviarlos desde un celular Android con la app
-*SMS Gateway for Android* (modo nube): `SMS_DRIVER=android`, `SMS_GATEWAY_USER` y `SMS_GATEWAY_PASSWORD`.
+| Variable | Valor |
+|---|---|
+| `MAIL_MAILER` | `log` (simulado) o `brevo` (correo real por la API de Brevo) |
+| `MAIL_FROM_ADDRESS` / `MAIL_FROM_NAME` | Remitente verificado en Brevo |
+| `BREVO_API_KEY` | Clave de API de Brevo |
+| `SMS_DRIVER` | `log` (simulado) o `android` (app *SMS Gateway for Android*, modo nube) |
+| `SMS_GATEWAY_USER` / `SMS_GATEWAY_PASSWORD` | Credenciales que muestra la app en la sección *Cloud Server* |
+
+## Manual de usuario
+
+Integrado en el sistema: menú **General → Manual de usuario** (`/ayuda`, con descarga en PDF) y guía del portal de tutores (`/portal/ayuda`).
 
 ## Documentación
 

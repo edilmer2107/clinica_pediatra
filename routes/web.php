@@ -15,6 +15,9 @@ Route::post('/logout', [LoginController::class, 'destroy'])->middleware('auth')-
 
 Route::middleware('auth')->group(function () {
     Route::get('/panel', DashboardController::class)->name('dashboard');
+    Route::get('/ayuda', [\App\Http\Controllers\AyudaController::class, 'manual'])->name('ayuda.manual');
+    Route::get('/ayuda/manual.pdf', [\App\Http\Controllers\AyudaController::class, 'pdf'])->name('ayuda.pdf');
+    Route::get('/portal/ayuda', [\App\Http\Controllers\AyudaController::class, 'portal'])->middleware('permission:portal.acceder')->name('portal.ayuda');
 
     require __DIR__.'/modulos/farmacia.php';
     require __DIR__.'/modulos/pacientes.php';

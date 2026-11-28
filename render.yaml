@@ -37,10 +37,22 @@ services:
         value: database
       - key: QUEUE_CONNECTION
         value: sync
+      # Notificaciones: se configuran desde el panel de Render (Environment).
+      # "sync: false" evita que el Blueprint sobrescriba los valores puestos a mano.
       - key: MAIL_MAILER
-        value: log
+        sync: false
+      - key: MAIL_FROM_ADDRESS
+        sync: false
+      - key: MAIL_FROM_NAME
+        sync: false
+      - key: BREVO_API_KEY
+        sync: false
       - key: SMS_DRIVER
-        value: log
+        sync: false
+      - key: SMS_GATEWAY_USER
+        sync: false
+      - key: SMS_GATEWAY_PASSWORD
+        sync: false
       - key: SEED_DEMO
         value: "true"
 

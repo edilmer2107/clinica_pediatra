@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'version' => '1.0.0',
+    'version' => '1.0.1',
 
     // Política de cancelación/reprogramación de citas (horas de anticipación)
     'horas_minimas_cancelacion' => 24,

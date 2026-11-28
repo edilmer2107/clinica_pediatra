@@ -32,12 +32,12 @@ class SmsGateway
                 ->timeout(15)
                 ->acceptJson()
                 ->post(config('clinica.sms.url'), [
-                    'message' => $mensaje,
+                    'textMessage' => ['text' => $mensaje],
                     'phoneNumbers' => [$numero],
                 ]);
 
             if ($respuesta->successful()) {
-                return ['ok' => true, 'proveedor' => 'android', 'id' => (string) $respuesta->json('id'), 'error' => null];
+                return ['ok' => true, 'proveedor' => 'android', 'id' => $respuesta->json('id') ? (string) $respuesta->json('id') : null, 'error' => null];
             }
 
             return ['ok' => false, 'proveedor' => 'android', 'id' => null, 'error' => 'HTTP '.$respuesta->status().': '.mb_substr($respuesta->body(), 0, 200)];
