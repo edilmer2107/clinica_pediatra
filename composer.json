@@ -17,6 +17,11 @@
         "symfony/http-client": "^7.4"
     },
     "require-dev": {
+        "codeception/codeception": "^5.3",
+        "codeception/module-asserts": "^3.3",
+        "codeception/module-laravel": "^3.2",
+        "codeception/module-phpbrowser": "^4.1",
+        "codeception/module-rest": "^3.4",
         "fakerphp/faker": "^1.23",
         "laravel/pail": "^1.2.5",
         "laravel/pao": "^1.0.6",
