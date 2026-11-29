@@ -18,3 +18,16 @@
 | DEF-003 | Strict-Transport-Security Header Not Set (Bajo) | El sitio en HTTPS no envía HSTS; un atacante en la red podría forzar una primera conexión HTTP. | Baja | Abierto |
 | DEF-004 | X-Content-Type-Options Header Missing (Bajo) | Los archivos estáticos (/build/assets/*.js, *.css, imágenes) los sirve Apache directamente y no pasan por el middleware SecurityHeaders, así que no llevan `nosniff`. | Baja | Abierto |
 | — | Cookie No HttpOnly Flag (Bajo) | Corresponde a la cookie XSRF-TOKEN de Laravel, que por diseño debe ser legible por JavaScript; la cookie de sesión sí es HttpOnly. Se considera falso positivo / riesgo aceptado. | — | Aceptado |
+
+## Defectos detectados con OWASP ZAP (escaneo activo autenticado, entorno local, 29/11/2026)
+
+Resultado general: **0 alertas de riesgo alto**. Ninguna regla activa confirmó inyección SQL, XSS reflejado/persistente, path traversal, inclusión remota ni inyección de comandos sobre 572 URL.
+
+| ID | Alerta ZAP (riesgo) | Descripción | Severidad | Estado |
+|----|---------------------|-------------|-----------|--------|
+| DEF-002 | CSP Header Not Set (Medio) — 327 instancias | Confirmado también en local (ver baseline). | Media | Abierto |
+| DEF-004 | X-Content-Type-Options Header Missing (Bajo) — 21 | Confirmado también en local para /build/assets. | Baja | Abierto |
+| DEF-005 | Cross-Domain Misconfiguration (Medio) | La API FHIR responde `Access-Control-Allow-Origin: *` (configuración CORS por defecto de Laravel), permitiendo que cualquier sitio web lea sus respuestas desde el navegador. | Media | Abierto |
+| — | X-Powered-By (Bajo) | Solo ocurre en el servidor de desarrollo `php artisan serve`; en producción `expose_php = Off` (no aparece en el baseline de Render). | — | No aplica a producción |
+| — | User Controllable HTML Element Attribute (Informativo) | Los filtros de la URL (p. ej. `estado`) se reflejan en atributos `value`/`selected`, pero escapados por Blade; ZAP no logró ejecutar XSS. | — | Falso positivo |
+| — | Big Redirect Detected (Bajo) | Respuestas 302 de Laravel con cuerpo HTML mínimo de redirección; no exponen datos sensibles. | — | Falso positivo |
