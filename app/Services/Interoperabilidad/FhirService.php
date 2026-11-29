@@ -111,6 +111,11 @@ class FhirService
         ];
     }
 
+    public function recursoPaciente(Patient $p): array
+    {
+        return $this->pacienteFhir($p);
+    }
+
     private function pacienteFhir(Patient $p): array
     {
         return array_filter([

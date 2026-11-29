@@ -22,7 +22,10 @@ class CitaService
 
     public const HORA_FIN = 19;
 
-    public function __construct(private readonly AuditService $audit) {}
+    public function __construct(
+        private readonly AuditService $audit,
+        private readonly FeriadosService $feriados,
+    ) {}
 
     public function agendar(array $datos): Appointment
     {
@@ -66,6 +69,9 @@ class CitaService
         }
         if ($inicio->isSunday()) {
             throw new ReglaNegocioException('La clínica no atiende los domingos.');
+        }
+        if ($feriado = $this->feriados->nombre($inicio)) {
+            throw new ReglaNegocioException("El {$inicio->format('d/m/Y')} es feriado nacional ({$feriado}); la clínica no atiende.");
         }
         $fin = $inicio->copy()->addMinutes($duracion);
         if ($inicio->hour < self::HORA_INICIO || $fin->gt($inicio->copy()->setTime(self::HORA_FIN, 0))) {

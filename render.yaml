@@ -53,6 +53,13 @@ services:
         sync: false
       - key: SMS_GATEWAY_PASSWORD
         sync: false
+      # Pasarela de pagos Mercado Pago (credenciales de prueba TEST-...)
+      - key: MERCADOPAGO_ACCESS_TOKEN
+        sync: false
+      - key: MERCADOPAGO_PUBLIC_KEY
+        sync: false
+      - key: MERCADOPAGO_WEBHOOK_SECRET
+        sync: false
       - key: SEED_DEMO
         value: "true"
 

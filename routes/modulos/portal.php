@@ -11,6 +11,8 @@ Route::middleware('permission:portal.acceder')->prefix('portal')->group(function
     Route::get('recetas/{receta}/pdf', [PortalController::class, 'receta'])->name('portal.receta');
     Route::get('resultados/{orden}', [PortalController::class, 'resultado'])->name('portal.resultado');
     Route::get('resultados/{orden}/pdf', [PortalController::class, 'resultadoPdf'])->name('portal.resultado.pdf');
+    Route::get('comprobantes', [PortalController::class, 'comprobantes'])->name('portal.comprobantes');
+    Route::post('comprobantes/{factura}/pagar', [\App\Http\Controllers\Facturacion\PagoEnLineaController::class, 'portal'])->name('portal.pagar');
     Route::get('resultados/archivo/{item}', [PortalController::class, 'archivo'])->name('portal.archivo');
 });
 

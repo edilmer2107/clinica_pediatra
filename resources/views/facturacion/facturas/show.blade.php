@@ -37,6 +37,27 @@
                 <button class="btn-success w-full">Registrar pago</button></form>
             @endcan @endif
         </div>
+        <div class="card"><div class="card-header"><h3 class="card-title">Pago en línea (Mercado Pago)</h3></div>
+            <div class="card-body space-y-2 text-sm">
+                @if (in_array($factura->estado, ['pendiente', 'parcial']))
+                    @if (\App\Services\Pagos\MercadoPagoService::configurado())
+                        @can('facturacion.gestionar')
+                        <form method="POST" action="{{ route('facturas.pago_en_linea', $factura) }}">@csrf<button class="btn-primary w-full">Cobrar en línea (tarjeta / Yape)</button></form>
+                        <p class="text-xs text-slate-500">Abre el checkout seguro de Mercado Pago por el saldo de S/ {{ number_format($factura->saldo(), 2) }}. El tutor también puede pagar desde su portal.</p>
+                        @endcan
+                    @else
+                        <div class="alert-warning">Pasarela no configurada: falta el Access Token de Mercado Pago.</div>
+                    @endif
+                @endif
+                <ul class="divide-y divide-slate-100">
+                    @forelse ($factura->pagosEnLinea as $pl)
+                        <li class="py-1 text-xs">{{ $pl->created_at->format('d/m/Y H:i') }} · S/ {{ number_format($pl->monto, 2) }} · <span class="{{ $pl->estado === 'approved' ? 'badge-green' : ($pl->estado === 'rejected' ? 'badge-red' : 'badge-gray') }}">{{ \App\Models\OnlinePayment::ESTADOS[$pl->estado] ?? $pl->estado }}</span> {{ $pl->medio_pago }} · {{ ucfirst($pl->origen) }}@if ($pl->pago_externo_id) · MP {{ $pl->pago_externo_id }}@endif</li>
+                    @empty
+                        <li class="py-1 text-xs text-slate-500">Sin intentos de pago en línea.</li>
+                    @endforelse
+                </ul>
+            </div>
+        </div>
         @if ($factura->estado !== 'anulada')@can('facturacion.anular')
         <form method="POST" action="{{ route('facturas.anular', $factura) }}" class="card" onsubmit="return confirm('¿Anular el comprobante? Esta acción queda registrada en la auditoría.')">@csrf @method('PATCH')
             <div class="card-body space-y-2"><input name="motivo" required minlength="5" placeholder="Motivo de anulación" class="form-input"><button class="btn-danger w-full">Anular comprobante</button></div></form>

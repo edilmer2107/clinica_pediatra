@@ -27,7 +27,7 @@ class FacturaController extends Controller
 
     public function show(Invoice $factura): View
     {
-        $factura->load(['patient', 'tutor', 'charges', 'payments.user']);
+        $factura->load(['patient', 'tutor', 'charges', 'payments.user', 'pagosEnLinea']);
 
         return view('facturacion.facturas.show', compact('factura'));
     }

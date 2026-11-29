@@ -57,6 +57,11 @@ class Invoice extends Model
         return $this->hasMany(Payment::class);
     }
 
+    public function pagosEnLinea(): HasMany
+    {
+        return $this->hasMany(OnlinePayment::class)->latest();
+    }
+
     public function saldo(): float
     {
         return round($this->total - $this->monto_pagado, 2);

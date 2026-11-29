@@ -3,7 +3,7 @@
 Sistema web para la gestión de una clínica pediátrica con farmacia integrada, desarrollado como
 trabajo final del curso **Prueba y Calidad de Software** — Universidad Nacional Toribio Rodríguez de Mendoza de Amazonas.
 
-**Versión evaluada:** 1.0.1
+**Versión evaluada:** 1.0.2
 
 ## Tecnologías
 
@@ -66,6 +66,19 @@ Contraseña para todos: `Clinica2026!`
 | `BREVO_API_KEY` | Clave de API de Brevo |
 | `SMS_DRIVER` | `log` (simulado) o `android` (app *SMS Gateway for Android*, modo nube) |
 | `SMS_GATEWAY_USER` / `SMS_GATEWAY_PASSWORD` | Credenciales que muestra la app en la sección *Cloud Server* |
+
+## APIs integradas
+
+| API | Uso |
+|---|---|
+| Mercado Pago (Checkout Pro) | Pago en línea de comprobantes con tarjeta y Yape (`MERCADOPAGO_ACCESS_TOKEN`, `MERCADOPAGO_WEBHOOK_SECRET`) |
+| Brevo | Correo transaccional |
+| SMS Gateway for Android | SMS desde el celular de la clínica |
+| Nager.Date | Feriados nacionales del Perú en la agenda |
+| Jitsi Meet | Enlaces de telemedicina |
+| API REST propia `/api/v1/fhir` | HL7 FHIR R4 con tokens Bearer (Laravel Sanctum) |
+
+Webhook de Mercado Pago: `POST /webhooks/mercadopago` (evento *Payments*).
 
 ## Manual de usuario
 

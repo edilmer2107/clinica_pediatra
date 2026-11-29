@@ -39,4 +39,12 @@ return [
         'key' => env('BREVO_API_KEY'),
     ],
 
+    // Pasarela de pagos Mercado Pago (Checkout Pro)
+    'mercadopago' => [
+        'access_token' => env('MERCADOPAGO_ACCESS_TOKEN'),
+        'public_key' => env('MERCADOPAGO_PUBLIC_KEY'),
+        'webhook_secret' => env('MERCADOPAGO_WEBHOOK_SECRET'),
+        'api_url' => env('MERCADOPAGO_API_URL', 'https://api.mercadopago.com'),
+    ],
+
 ];

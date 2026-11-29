@@ -12,7 +12,8 @@
         'portal' => '8. Módulo 5: Portal de tutores',
         'notificaciones' => '9. Notificaciones por correo y SMS',
         'reportes' => '10. Reportes y exportación',
-        'fhir' => '11. Interoperabilidad HL7 FHIR',
+        'fhir' => '11. Interoperabilidad HL7 FHIR y API REST',
+        'pagos' => '11-A. Pago en línea (tarjeta y Yape)',
         'faq' => '12. Mensajes frecuentes y solución de problemas',
     ];
 @endphp
@@ -211,6 +212,22 @@
     <li><strong>Exportar:</strong> Interoperabilidad FHIR → seleccione el paciente → Exportar JSON. Se descarga un archivo con datos del paciente, tutores, mediciones y percentiles (LOINC), vacunas (CVX), diagnósticos (CIE-10) y recetas.</li>
     <li><strong>Importar (Administrador):</strong> cargue un archivo JSON tipo Bundle. Se crea o identifica al paciente por DNI y se importan sus mediciones; los percentiles se recalculan. Luego registre el consentimiento del tutor.</li>
 </ul>
+
+<h3>API REST propia (Administrador)</h3>
+<ol>
+    <li>Menú <strong>API e integraciones</strong>: muestra todas las APIs externas del sistema y su estado.</li>
+    <li>Para que un sistema externo (laboratorio, aseguradora) consulte datos, escriba su nombre, elija la vigencia y pulse <strong>Generar token de acceso</strong>. Copie el token en ese momento: no se vuelve a mostrar.</li>
+    <li>El sistema externo envía la cabecera <code>Authorization: Bearer &lt;token&gt;</code> a <code>/api/v1/fhir/Patient/…</code>. Cada consulta queda en la auditoría. Los tokens se pueden <strong>revocar</strong> en cualquier momento.</li>
+</ol>
+
+<h2 id="pagos">11-A. Pago en línea (tarjeta y Yape)</h2>
+<ul>
+    <li><strong>En caja (Facturación):</strong> abra el comprobante y pulse <strong>Cobrar en línea (tarjeta / Yape)</strong>. Se abre la página segura de Mercado Pago por el saldo pendiente.</li>
+    <li><strong>Desde el portal (Tutor):</strong> menú <strong>Mis comprobantes</strong> → <strong>Pagar en línea</strong>.</li>
+    <li>Al aprobarse, el sistema verifica el pago con Mercado Pago y lo registra automáticamente en el comprobante (método «mercadopago»). Los pagos con Yape pueden quedar <em>pendientes</em> hasta que Mercado Pago los confirme.</li>
+    <li>La clínica no recibe ni guarda datos de tarjetas: el pago se procesa en Mercado Pago.</li>
+</ul>
+<p><strong>Citas en feriados:</strong> el sistema consulta los feriados nacionales del Perú y no permite agendar citas en esas fechas.</p>
 
 <h2 id="faq">12. Mensajes frecuentes y solución de problemas</h2>
 <table>

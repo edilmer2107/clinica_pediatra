@@ -42,5 +42,6 @@ return [
         ['Usuarios', 'usuarios.index', 'usuarios.gestionar', 'usuarios.*'],
         ['Bitácora de auditoría', 'auditoria.index', 'auditoria.ver', 'auditoria.*'],
         ['Interoperabilidad FHIR', 'fhir.index', 'fhir.exportar', 'fhir.*'],
+        ['API e integraciones', 'api-tokens.index', 'usuarios.gestionar', 'api-tokens.*'],
     ],
 ];

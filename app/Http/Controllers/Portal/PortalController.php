@@ -66,6 +66,21 @@ class PortalController extends Controller
         ]);
     }
 
+    /** Comprobantes de los hijos vinculados, con opción de pago en línea. */
+    public function comprobantes(Request $request): View
+    {
+        $tutor = $this->tutor($request);
+        $facturas = \App\Models\Invoice::with(['patient', 'charges', 'pagosEnLinea'])
+            ->whereIn('patient_id', $tutor->patients()->pluck('patients.id'))
+            ->where('estado', '!=', 'anulada')
+            ->latest('fecha_emision')->get();
+
+        return view('portal.comprobantes', [
+            'facturas' => $facturas,
+            'pasarela' => \App\Services\Pagos\MercadoPagoService::configurado(),
+        ]);
+    }
+
     public function receta(Request $request, Prescription $receta): Response
     {
         $tutor = $this->tutor($request);

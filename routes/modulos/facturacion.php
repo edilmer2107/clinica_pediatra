@@ -15,6 +15,7 @@ Route::middleware('permission:facturacion.ver')->group(function () {
     Route::get('facturas/{factura}', [FacturaController::class, 'show'])->name('facturas.show');
     Route::get('facturas/{factura}/pdf', [FacturaController::class, 'pdf'])->name('facturas.pdf');
     Route::post('facturas/{factura}/pagos', [FacturaController::class, 'pagar'])->name('facturas.pagar');
+    Route::post('facturas/{factura}/pago-en-linea', [\App\Http\Controllers\Facturacion\PagoEnLineaController::class, 'caja'])->name('facturas.pago_en_linea');
     Route::patch('facturas/{factura}/anular', [FacturaController::class, 'anular'])->name('facturas.anular');
 });
 
@@ -38,3 +39,10 @@ Route::middleware('permission:fhir.exportar')->group(function () {
 });
 Route::post('fhir/importar', [\App\Http\Controllers\Admin\FhirController::class, 'importar'])
     ->middleware('permission:fhir.importar')->name('fhir.importar');
+
+// API REST propia: gestión de tokens de acceso
+Route::middleware('permission:usuarios.gestionar')->group(function () {
+    Route::get('api-tokens', [\App\Http\Controllers\Admin\ApiTokenController::class, 'index'])->name('api-tokens.index');
+    Route::post('api-tokens', [\App\Http\Controllers\Admin\ApiTokenController::class, 'store'])->name('api-tokens.store');
+    Route::delete('api-tokens/{token}', [\App\Http\Controllers\Admin\ApiTokenController::class, 'destroy'])->name('api-tokens.destroy');
+});
