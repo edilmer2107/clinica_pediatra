@@ -58,7 +58,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const canvas = document.getElementById('graf_' + clave);
         if (!canvas) continue;
         const datasets = Object.entries(g.curvas).map(([n, d]) => ({ label: n, data: d, borderColor: estilos[n], borderWidth: n === 'P50' ? 2 : 1, pointRadius: 0, borderDash: n === 'P50' ? [] : [4, 3], fill: false }));
-        datasets.push({ label: 'Paciente', data: g.puntos, borderColor: '#1f6fc0', backgroundColor: '#1f6fc0', pointRadius: 4, borderWidth: 2, showLine: true });
+        datasets.push({ label: 'Paciente', data: g.puntos, borderColor: '#0c5899', backgroundColor: '#0c5899', pointRadius: 4, borderWidth: 2, showLine: true });
         new window.Chart(canvas, { type: 'line', data: { datasets }, options: { parsing: false, aspectRatio: 1.6, scales: { x: { type: 'linear', title: { display: true, text: 'Edad (meses)' } }, y: { title: { display: true, text: g.etiqueta } } }, plugins: { legend: { position: 'bottom', labels: { boxWidth: 12 } } } } });
     }
 });

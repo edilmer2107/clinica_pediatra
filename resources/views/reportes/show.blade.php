@@ -49,7 +49,7 @@
         <script>
             document.addEventListener('DOMContentLoaded', () => {
                 const g = @json($grafico);
-                const colores = ['#1f6fc0', '#e4572e', '#17a589', '#f3a712', '#8e44ad', '#5d6d7e'];
+                const colores = ['#0c5899', '#029a98', '#f59e0b', '#e4572e', '#8b5cf6', '#64748b'];
                 new window.Chart(document.getElementById('graficoReporte'), {
                     type: g.tipo || 'bar',
                     data: { labels: g.labels, datasets: Object.entries(g.series).map(([label, data], i) => ({ label, data, backgroundColor: colores[i % colores.length], borderColor: colores[i % colores.length] })) },

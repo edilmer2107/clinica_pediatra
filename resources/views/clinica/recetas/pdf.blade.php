@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><title>Receta {{ $receta->codigo }}</title>
-<style>body{font-family:DejaVu Sans,sans-serif;font-size:10px;color:#1e293b}h1{font-size:15px;color:#133a63;margin:0}table{width:100%;border-collapse:collapse;margin-top:10px}th,td{border:1px solid #cbd5e1;padding:4px;text-align:left}th{background:#d9edff}.meta td{border:none;padding:2px}</style></head>
+<style>body{font-family:DejaVu Sans,sans-serif;font-size:10px;color:#1e293b}h1{font-size:15px;color:#072f52;margin:0}table{width:100%;border-collapse:collapse;margin-top:10px}th,td{border:1px solid #cbd5e1;padding:4px;text-align:left}th{background:#e6eef7}.meta td{border:none;padding:2px}</style></head>
 <body>
-<h1>Clínica Pediátrica con Farmacia Integrada</h1>
+@include('partials.pdf-encabezado', ['subtitulo' => 'Receta electrónica'])
 <p>RECETA ELECTRÓNICA N° <strong>{{ $receta->codigo }}</strong> · {{ $receta->created_at->format('d/m/Y H:i') }}</p>
 <table class="meta">
 <tr><td><strong>Paciente:</strong> {{ $receta->patient->nombre_completo }} ({{ $receta->patient->historia_clinica }})</td><td><strong>Edad:</strong> {{ $receta->patient->edad_texto }}</td></tr>

@@ -2,10 +2,13 @@
 <html lang="es">
 <body style="font-family: Arial, sans-serif; background:#f1f5f9; padding:24px; color:#1e293b;">
     <div style="max-width:560px; margin:0 auto; background:#ffffff; border-radius:12px; padding:24px;">
-        <h2 style="color:#133a63; margin-top:0;">Clínica Pediátrica</h2>
+        <table role="presentation" style="border-collapse:collapse; margin-bottom:16px;"><tr>
+            <td style="padding-right:10px;"><img src="{{ asset('img/logo-128.png') }}" width="48" height="48" alt="Clínica Pediátrica" style="display:block;"></td>
+            <td><div style="font-size:18px; font-weight:bold; color:#072f52;">Clínica Pediátrica</div><div style="font-size:12px; color:#027c7a;">con Farmacia Integrada</div></td>
+        </tr></table>
         <p style="white-space:pre-line;">{{ $mensaje }}</p>
         @if ($urlAccion)
-            <p><a href="{{ $urlAccion }}" style="display:inline-block; background:#1f6fc0; color:#fff; padding:10px 16px; border-radius:8px; text-decoration:none;">Ver en el portal de tutores</a></p>
+            <p><a href="{{ $urlAccion }}" style="display:inline-block; background:#0c5899; color:#fff; padding:10px 16px; border-radius:8px; text-decoration:none;">Ver en el portal de tutores</a></p>
         @endif
         <p style="font-size:12px; color:#64748b;">Este es un mensaje automático. No responda a este correo.</p>
     </div>

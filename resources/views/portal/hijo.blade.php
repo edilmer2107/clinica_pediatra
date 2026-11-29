@@ -44,7 +44,7 @@ document.addEventListener('DOMContentLoaded', () => {
     for (const [k, g] of Object.entries(graficos)) {
         const c = document.getElementById('pg_' + k); if (!c) continue;
         const ds = Object.entries(g.curvas).map(([n, d]) => ({ label: n, data: d, borderColor: col[n], pointRadius: 0, borderWidth: n === 'P50' ? 2 : 1, borderDash: n === 'P50' ? [] : [4, 3] }));
-        ds.push({ label: 'Mi hijo(a)', data: g.puntos, borderColor: '#1f6fc0', backgroundColor: '#1f6fc0', pointRadius: 4 });
+        ds.push({ label: 'Mi hijo(a)', data: g.puntos, borderColor: '#0c5899', backgroundColor: '#0c5899', pointRadius: 4 });
         new window.Chart(c, { type: 'line', data: { datasets: ds }, options: { parsing: false, aspectRatio: 1.6, scales: { x: { type: 'linear', title: { display: true, text: 'Edad (meses)' } }, y: { title: { display: true, text: g.etiqueta } } } } });
     }
 });

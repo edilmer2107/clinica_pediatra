@@ -5,17 +5,17 @@
     <title>{{ $reporte->titulo() }}</title>
     <style>
         body { font-family: DejaVu Sans, sans-serif; font-size: 9px; color: #1e293b; }
-        h1 { font-size: 14px; margin: 0; color: #133a63; }
+        h1 { font-size: 14px; margin: 0; color: #072f52; }
         h2 { font-size: 11px; margin: 2px 0 8px; }
         .meta { color: #64748b; margin-bottom: 8px; }
         table { width: 100%; border-collapse: collapse; }
-        th { background: #d9edff; text-align: left; padding: 4px; border: 1px solid #cbd5e1; }
+        th { background: #e6eef7; text-align: left; padding: 4px; border: 1px solid #cbd5e1; }
         td { padding: 3px 4px; border: 1px solid #e2e8f0; }
         .resumen td { border: none; padding: 2px 8px 2px 0; }
     </style>
 </head>
 <body>
-    <h1>Clínica Pediátrica con Farmacia Integrada</h1>
+    @include('partials.pdf-encabezado', ['subtitulo' => 'Reporte del sistema'])
     <h2>{{ $reporte->titulo() }}</h2>
     <div class="meta">Período: {{ \Carbon\Carbon::parse($filtros['desde'])->format('d/m/Y') }} – {{ \Carbon\Carbon::parse($filtros['hasta'])->format('d/m/Y') }} · Generado: {{ now()->format('d/m/Y H:i') }} por {{ auth()->user()->name }}</div>
     <table class="resumen" style="width:auto; margin-bottom:8px;">

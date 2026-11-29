@@ -220,6 +220,8 @@
     <li>El sistema externo envía la cabecera <code>Authorization: Bearer &lt;token&gt;</code> a <code>/api/v1/fhir/Patient/…</code>. Cada consulta queda en la auditoría. Los tokens se pueden <strong>revocar</strong> en cualquier momento.</li>
 </ol>
 
+<figure><img src="{{ $img('api') }}" alt="API e integraciones"><figcaption>Pantalla de APIs e integraciones.</figcaption></figure>
+
 <h2 id="pagos">11-A. Pago en línea (tarjeta y Yape)</h2>
 <ul>
     <li><strong>En caja (Facturación):</strong> abra el comprobante y pulse <strong>Cobrar en línea (tarjeta / Yape)</strong>. Se abre la página segura de Mercado Pago por el saldo pendiente.</li>
