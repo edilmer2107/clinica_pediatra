@@ -1,0 +1,51 @@
+# Plan de automatización OWASP ZAP 2.16.1 — escaneo ACTIVO autenticado (entorno local, rol administrador)
+env:
+  contexts:
+    - name: clinica-local
+      urls: ["http://127.0.0.1:8002"]
+      includePaths: ["http://127.0.0.1:8002.*"]
+      excludePaths:
+        - ".*/logout.*"
+        - ".*/webhooks/.*"
+        - ".*/notificaciones/prueba-sms.*"
+        - ".*/pago-en-linea.*"
+  parameters:
+    failOnError: false
+    progressToStdout: true
+jobs:
+  - type: replacer
+    parameters:
+      deleteAllRules: true
+    rules:
+      - description: "Sesión autenticada (administrador)"
+        url: ".*"
+        matchType: req_header
+        matchString: "Cookie"
+        matchRegex: false
+        replacementString: "__COOKIE__"
+  - type: spider
+    parameters:
+      context: clinica-local
+      url: "http://127.0.0.1:8002/panel"
+      maxDuration: 6
+      maxChildren: 15
+  - type: passiveScan-wait
+    parameters:
+      maxDuration: 5
+  - type: activeScan
+    parameters:
+      context: clinica-local
+      maxRuleDurationInMins: 2
+      maxScanDurationInMins: 35
+      threadPerHost: 4
+  - type: report
+    parameters:
+      template: traditional-html
+      reportDir: "/home/user/clinica_pediatra/docs/pruebas/zap"
+      reportFile: "zap_activo_local.html"
+      reportTitle: "OWASP ZAP — Escaneo activo autenticado (local) — Clínica Pediátrica v1.0.2"
+  - type: report
+    parameters:
+      template: traditional-json
+      reportDir: "/home/user/clinica_pediatra/docs/pruebas/zap"
+      reportFile: "zap_activo_local.json"

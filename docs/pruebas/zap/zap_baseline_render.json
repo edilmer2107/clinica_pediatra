@@ -1,0 +1,578 @@
+{
+	"@programName": "ZAP",
+	"@version": "2.16.1",
+	"@generated": "Sun, 29 Nov 2026 05:51:20",
+	"site":[ 
+		{
+			"@name": "https://clinica-pediatrica-wr1u.onrender.com",
+			"@host": "clinica-pediatrica-wr1u.onrender.com",
+			"@port": "443",
+			"@ssl": "true",
+			"alerts": [ 
+				{
+					"pluginid": "10038",
+					"alertRef": "10038-1",
+					"alert": "Content Security Policy (CSP) Header Not Set",
+					"name": "Content Security Policy (CSP) Header Not Set",
+					"riskcode": "2",
+					"confidence": "3",
+					"riskdesc": "Medium (High)",
+					"desc": "<p>Content Security Policy (CSP) is an added layer of security that helps to detect and mitigate certain types of attacks, including Cross Site Scripting (XSS) and data injection attacks. These attacks are used for everything from data theft to site defacement or distribution of malware. CSP provides a set of standard HTTP headers that allow website owners to declare approved sources of content that browsers should be allowed to load on that page \u2014 covered types are JavaScript, CSS, HTML frames, fonts, images and embeddable objects such as Java applets, ActiveX, audio and video files.</p>",
+					"instances":[ 
+						{
+							"id": "5",
+							"uri": "https://clinica-pediatrica-wr1u.onrender.com",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "29",
+							"uri": "https://clinica-pediatrica-wr1u.onrender.com/login",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "1",
+							"uri": "https://clinica-pediatrica-wr1u.onrender.com/sitemap.xml",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						}
+					],
+					"count": "3",
+					"solution": "<p>Ensure that your web server, application server, load balancer, etc. is configured to set the Content-Security-Policy header.</p>",
+					"otherinfo": "",
+					"reference": "<p>https://developer.mozilla.org/en-US/docs/Web/Security/CSP/Introducing_Content_Security_Policy</p><p>https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html</p><p>https://www.w3.org/TR/CSP/</p><p>https://w3c.github.io/webappsec-csp/</p><p>https://web.dev/articles/csp</p><p>https://caniuse.com/#feat=contentsecuritypolicy</p><p>https://content-security-policy.com/</p>",
+					"cweid": "693",
+					"wascid": "15",
+					"sourceid": "1"
+				},
+				{
+					"pluginid": "10044",
+					"alertRef": "10044-1",
+					"alert": "Big Redirect Detected (Potential Sensitive Information Leak)",
+					"name": "Big Redirect Detected (Potential Sensitive Information Leak)",
+					"riskcode": "1",
+					"confidence": "2",
+					"riskdesc": "Low (Medium)",
+					"desc": "<p>The server has responded with a redirect that seems to provide a large response. This may indicate that although the server sent a redirect it also responded with body content (which may include sensitive details, PII, etc.).</p>",
+					"instances":[ 
+						{
+							"id": "13",
+							"uri": "https://clinica-pediatrica-wr1u.onrender.com/panel",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "Location header URI length: 50 [https://clinica-pediatrica-wr1u.onrender.com/login].\nPredicted response size: 350.\nResponse Body Length: 446."
+						},
+						{
+							"id": "31",
+							"uri": "https://clinica-pediatrica-wr1u.onrender.com/login",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "Location header URI length: 50 [https://clinica-pediatrica-wr1u.onrender.com/login].\nPredicted response size: 350.\nResponse Body Length: 446."
+						}
+					],
+					"count": "2",
+					"solution": "<p>Ensure that no sensitive information is leaked via redirect responses. Redirect responses should have almost no content.</p>",
+					"otherinfo": "<p>Location header URI length: 50 [https://clinica-pediatrica-wr1u.onrender.com/login].</p><p>Predicted response size: 350.</p><p>Response Body Length: 446.</p>",
+					"reference": "",
+					"cweid": "201",
+					"wascid": "13",
+					"sourceid": "16"
+				},
+				{
+					"pluginid": "10010",
+					"alertRef": "10010",
+					"alert": "Cookie No HttpOnly Flag",
+					"name": "Cookie No HttpOnly Flag",
+					"riskcode": "1",
+					"confidence": "2",
+					"riskdesc": "Low (Medium)",
+					"desc": "<p>A cookie has been set without the HttpOnly flag, which means that the cookie can be accessed by JavaScript. If a malicious script can be run on this page then the cookie will be accessible and can be transmitted to another site. If this is a session cookie then session hijacking may be possible.</p>",
+					"instances":[ 
+						{
+							"id": "7",
+							"uri": "https://clinica-pediatrica-wr1u.onrender.com",
+							"method": "GET",
+							"param": "XSRF-TOKEN",
+							"attack": "",
+							"evidence": "Set-Cookie: XSRF-TOKEN",
+							"otherinfo": ""
+						},
+						{
+							"id": "20",
+							"uri": "https://clinica-pediatrica-wr1u.onrender.com/",
+							"method": "GET",
+							"param": "XSRF-TOKEN",
+							"attack": "",
+							"evidence": "Set-Cookie: XSRF-TOKEN",
+							"otherinfo": ""
+						},
+						{
+							"id": "30",
+							"uri": "https://clinica-pediatrica-wr1u.onrender.com/login",
+							"method": "GET",
+							"param": "XSRF-TOKEN",
+							"attack": "",
+							"evidence": "Set-Cookie: XSRF-TOKEN",
+							"otherinfo": ""
+						},
+						{
+							"id": "14",
+							"uri": "https://clinica-pediatrica-wr1u.onrender.com/panel",
+							"method": "GET",
+							"param": "XSRF-TOKEN",
+							"attack": "",
+							"evidence": "Set-Cookie: XSRF-TOKEN",
+							"otherinfo": ""
+						},
+						{
+							"id": "32",
+							"uri": "https://clinica-pediatrica-wr1u.onrender.com/login",
+							"method": "POST",
+							"param": "XSRF-TOKEN",
+							"attack": "",
+							"evidence": "Set-Cookie: XSRF-TOKEN",
+							"otherinfo": ""
+						}
+					],
+					"count": "5",
+					"solution": "<p>Ensure that the HttpOnly flag is set for all cookies.</p>",
+					"otherinfo": "",
+					"reference": "<p>https://owasp.org/www-community/HttpOnly</p>",
+					"cweid": "1004",
+					"wascid": "13",
+					"sourceid": "1"
+				},
+				{
+					"pluginid": "10035",
+					"alertRef": "10035-1",
+					"alert": "Strict-Transport-Security Header Not Set",
+					"name": "Strict-Transport-Security Header Not Set",
+					"riskcode": "1",
+					"confidence": "3",
+					"riskdesc": "Low (High)",
+					"desc": "<p>HTTP Strict Transport Security (HSTS) is a web security policy mechanism whereby a web server declares that complying user agents (such as a web browser) are to interact with it using only secure HTTPS connections (i.e. HTTP layered over TLS/SSL). HSTS is an IETF standards track protocol and is specified in RFC 6797.</p>",
+					"instances":[ 
+						{
+							"id": "11",
+							"uri": "https://clinica-pediatrica-wr1u.onrender.com",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "39",
+							"uri": "https://clinica-pediatrica-wr1u.onrender.com/build/assets/app-Cet_cV_O.js",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "24",
+							"uri": "https://clinica-pediatrica-wr1u.onrender.com/build/assets/app-NVNz0AkB.css",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "16",
+							"uri": "https://clinica-pediatrica-wr1u.onrender.com/favicon.ico",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "19",
+							"uri": "https://clinica-pediatrica-wr1u.onrender.com/img/apple-touch-icon.png",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "25",
+							"uri": "https://clinica-pediatrica-wr1u.onrender.com/img/favicon-32.png",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "18",
+							"uri": "https://clinica-pediatrica-wr1u.onrender.com/img/logo-128.png",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "34",
+							"uri": "https://clinica-pediatrica-wr1u.onrender.com/login",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "4",
+							"uri": "https://clinica-pediatrica-wr1u.onrender.com/robots.txt",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "8",
+							"uri": "https://clinica-pediatrica-wr1u.onrender.com/sitemap.xml",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						}
+					],
+					"count": "10",
+					"solution": "<p>Ensure that your web server, application server, load balancer, etc. is configured to enforce Strict-Transport-Security.</p>",
+					"otherinfo": "",
+					"reference": "<p>https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Strict_Transport_Security_Cheat_Sheet.html</p><p>https://owasp.org/www-community/Security_Headers</p><p>https://en.wikipedia.org/wiki/HTTP_Strict_Transport_Security</p><p>https://caniuse.com/stricttransportsecurity</p><p>https://datatracker.ietf.org/doc/html/rfc6797</p>",
+					"cweid": "319",
+					"wascid": "15",
+					"sourceid": "1"
+				},
+				{
+					"pluginid": "10096",
+					"alertRef": "10096",
+					"alert": "Timestamp Disclosure - Unix",
+					"name": "Timestamp Disclosure - Unix",
+					"riskcode": "1",
+					"confidence": "1",
+					"riskdesc": "Low (Low)",
+					"desc": "<p>A timestamp was disclosed by the application/web server. - Unix</p>",
+					"instances":[ 
+						{
+							"id": "40",
+							"uri": "https://clinica-pediatrica-wr1u.onrender.com/build/assets/app-Cet_cV_O.js",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "2104542553",
+							"otherinfo": "2104542553, which evaluates to: 2036-09-09 03:09:13."
+						}
+					],
+					"count": "1",
+					"solution": "<p>Manually confirm that the timestamp data is not sensitive, and that the data cannot be aggregated to disclose exploitable patterns.</p>",
+					"otherinfo": "<p>2104542553, which evaluates to: 2036-09-09 03:09:13.</p>",
+					"reference": "<p>https://cwe.mitre.org/data/definitions/200.html</p>",
+					"cweid": "497",
+					"wascid": "13",
+					"sourceid": "30"
+				},
+				{
+					"pluginid": "10021",
+					"alertRef": "10021",
+					"alert": "X-Content-Type-Options Header Missing",
+					"name": "X-Content-Type-Options Header Missing",
+					"riskcode": "1",
+					"confidence": "2",
+					"riskdesc": "Low (Medium)",
+					"desc": "<p>The Anti-MIME-Sniffing header X-Content-Type-Options was not set to 'nosniff'. This allows older versions of Internet Explorer and Chrome to perform MIME-sniffing on the response body, potentially causing the response body to be interpreted and displayed as a content type other than the declared content type. Current (early 2014) and legacy versions of Firefox will use the declared content type (if one is set), rather than performing MIME-sniffing.</p>",
+					"instances":[ 
+						{
+							"id": "41",
+							"uri": "https://clinica-pediatrica-wr1u.onrender.com/build/assets/app-Cet_cV_O.js",
+							"method": "GET",
+							"param": "x-content-type-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.\nAt \"High\" threshold this scan rule will not alert on client or server error responses."
+						},
+						{
+							"id": "28",
+							"uri": "https://clinica-pediatrica-wr1u.onrender.com/build/assets/app-NVNz0AkB.css",
+							"method": "GET",
+							"param": "x-content-type-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.\nAt \"High\" threshold this scan rule will not alert on client or server error responses."
+						},
+						{
+							"id": "17",
+							"uri": "https://clinica-pediatrica-wr1u.onrender.com/favicon.ico",
+							"method": "GET",
+							"param": "x-content-type-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.\nAt \"High\" threshold this scan rule will not alert on client or server error responses."
+						},
+						{
+							"id": "21",
+							"uri": "https://clinica-pediatrica-wr1u.onrender.com/img/apple-touch-icon.png",
+							"method": "GET",
+							"param": "x-content-type-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.\nAt \"High\" threshold this scan rule will not alert on client or server error responses."
+						},
+						{
+							"id": "27",
+							"uri": "https://clinica-pediatrica-wr1u.onrender.com/img/favicon-32.png",
+							"method": "GET",
+							"param": "x-content-type-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.\nAt \"High\" threshold this scan rule will not alert on client or server error responses."
+						},
+						{
+							"id": "23",
+							"uri": "https://clinica-pediatrica-wr1u.onrender.com/img/logo-128.png",
+							"method": "GET",
+							"param": "x-content-type-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.\nAt \"High\" threshold this scan rule will not alert on client or server error responses."
+						},
+						{
+							"id": "6",
+							"uri": "https://clinica-pediatrica-wr1u.onrender.com/robots.txt",
+							"method": "GET",
+							"param": "x-content-type-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.\nAt \"High\" threshold this scan rule will not alert on client or server error responses."
+						}
+					],
+					"count": "7",
+					"solution": "<p>Ensure that the application/web server sets the Content-Type header appropriately, and that it sets the X-Content-Type-Options header to 'nosniff' for all web pages.</p><p>If possible, ensure that the end user uses a standards-compliant and modern web browser that does not perform MIME-sniffing at all, or that can be directed by the web application/web server to not perform MIME-sniffing.</p>",
+					"otherinfo": "<p>This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.</p><p>At \"High\" threshold this scan rule will not alert on client or server error responses.</p>",
+					"reference": "<p>https://learn.microsoft.com/en-us/previous-versions/windows/internet-explorer/ie-developer/compatibility/gg622941(v=vs.85)</p><p>https://owasp.org/www-community/Security_Headers</p>",
+					"cweid": "693",
+					"wascid": "15",
+					"sourceid": "30"
+				},
+				{
+					"pluginid": "10111",
+					"alertRef": "10111",
+					"alert": "Authentication Request Identified",
+					"name": "Authentication Request Identified",
+					"riskcode": "0",
+					"confidence": "3",
+					"riskdesc": "Informational (High)",
+					"desc": "<p>The given request has been identified as an authentication request. The 'Other Info' field contains a set of key=value lines which identify any relevant fields. If the request is in a context which has an Authentication Method set to \"Auto-Detect\" then this rule will change the authentication to match the request identified.</p>",
+					"instances":[ 
+						{
+							"id": "36",
+							"uri": "https://clinica-pediatrica-wr1u.onrender.com/login",
+							"method": "POST",
+							"param": "email",
+							"attack": "",
+							"evidence": "password",
+							"otherinfo": "userParam=email\nuserValue=zaproxy@example.com\npasswordParam=password\nreferer=https://clinica-pediatrica-wr1u.onrender.com/login\ncsrfToken=_token"
+						}
+					],
+					"count": "1",
+					"solution": "<p>This is an informational alert rather than a vulnerability and so there is nothing to fix.</p>",
+					"otherinfo": "<p>userParam=email</p><p>userValue=zaproxy@example.com</p><p>passwordParam=password</p><p>referer=https://clinica-pediatrica-wr1u.onrender.com/login</p><p>csrfToken=_token</p>",
+					"reference": "<p>https://www.zaproxy.org/docs/desktop/addons/authentication-helper/auth-req-id/</p>",
+					"cweid": "-1",
+					"wascid": "-1",
+					"sourceid": "31"
+				},
+				{
+					"pluginid": "10027",
+					"alertRef": "10027",
+					"alert": "Information Disclosure - Suspicious Comments",
+					"name": "Information Disclosure - Suspicious Comments",
+					"riskcode": "0",
+					"confidence": "1",
+					"riskdesc": "Informational (Low)",
+					"desc": "<p>The response appears to contain suspicious comments which may help an attacker.</p>",
+					"instances":[ 
+						{
+							"id": "38",
+							"uri": "https://clinica-pediatrica-wr1u.onrender.com/build/assets/app-Cet_cV_O.js",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "select",
+							"otherinfo": "The following pattern was used: \\bSELECT\\b and was detected in likely comment: \"//alpinejs.dev/plugins/${n}`,r))}A(`modelable`,(e,{expression:t},{effect:n,evaluateLater:r,cleanup:i})=>{let a=r(t),o=()=>{let e\", see evidence field for the suspicious comment/snippet."
+						}
+					],
+					"count": "1",
+					"solution": "<p>Remove all comments that return information that may help an attacker and fix any underlying problems they refer to.</p>",
+					"otherinfo": "<p>The following pattern was used: \\bSELECT\\b and was detected in likely comment: \"//alpinejs.dev/plugins/${n}`,r))}A(`modelable`,(e,{expression:t},{effect:n,evaluateLater:r,cleanup:i})=>{let a=r(t),o=()=>{let e\", see evidence field for the suspicious comment/snippet.</p>",
+					"reference": "",
+					"cweid": "615",
+					"wascid": "13",
+					"sourceid": "30"
+				},
+				{
+					"pluginid": "10109",
+					"alertRef": "10109",
+					"alert": "Modern Web Application",
+					"name": "Modern Web Application",
+					"riskcode": "0",
+					"confidence": "2",
+					"riskdesc": "Informational (Medium)",
+					"desc": "<p>The application appears to be a modern web application. If you need to explore it automatically then the Ajax Spider may well be more effective than the standard one.</p>",
+					"instances":[ 
+						{
+							"id": "10",
+							"uri": "https://clinica-pediatrica-wr1u.onrender.com",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "<script type=\"module\" src=\"https://clinica-pediatrica-wr1u.onrender.com/build/assets/app-Cet_cV_O.js\"></script>",
+							"otherinfo": "No links have been found while there are scripts, which is an indication that this is a modern web application."
+						},
+						{
+							"id": "33",
+							"uri": "https://clinica-pediatrica-wr1u.onrender.com/login",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "<script type=\"module\" src=\"https://clinica-pediatrica-wr1u.onrender.com/build/assets/app-Cet_cV_O.js\"></script>",
+							"otherinfo": "No links have been found while there are scripts, which is an indication that this is a modern web application."
+						}
+					],
+					"count": "2",
+					"solution": "<p>This is an informational alert and so no changes are required.</p>",
+					"otherinfo": "<p>No links have been found while there are scripts, which is an indication that this is a modern web application.</p>",
+					"reference": "",
+					"cweid": "-1",
+					"wascid": "-1",
+					"sourceid": "1"
+				},
+				{
+					"pluginid": "10015",
+					"alertRef": "10015",
+					"alert": "Re-examine Cache-control Directives",
+					"name": "Re-examine Cache-control Directives",
+					"riskcode": "0",
+					"confidence": "1",
+					"riskdesc": "Informational (Low)",
+					"desc": "<p>The cache-control header has not been set properly or is missing, allowing the browser and proxies to cache content. For static assets like css, js, or image files this might be intended, however, the resources should be reviewed to ensure that no sensitive content will be cached.</p>",
+					"instances":[ 
+						{
+							"id": "26",
+							"uri": "https://clinica-pediatrica-wr1u.onrender.com/login",
+							"method": "GET",
+							"param": "cache-control",
+							"attack": "",
+							"evidence": "no-cache, private",
+							"otherinfo": ""
+						}
+					],
+					"count": "1",
+					"solution": "<p>For secure content, ensure the cache-control HTTP header is set with \"no-cache, no-store, must-revalidate\". If an asset should be cached consider setting the directives \"public, max-age, immutable\".</p>",
+					"otherinfo": "",
+					"reference": "<p>https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html#web-content-caching</p><p>https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Cache-Control</p><p>https://grayduck.mn/2021/09/13/cache-control-recommendations/</p>",
+					"cweid": "525",
+					"wascid": "13",
+					"sourceid": "27"
+				},
+				{
+					"pluginid": "10112",
+					"alertRef": "10112",
+					"alert": "Session Management Response Identified",
+					"name": "Session Management Response Identified",
+					"riskcode": "0",
+					"confidence": "2",
+					"riskdesc": "Informational (Medium)",
+					"desc": "<p>The given response has been identified as containing a session management token. The 'Other Info' field contains a set of header tokens that can be used in the Header Based Session Management Method. If the request is in a context which has a Session Management Method set to \"Auto-Detect\" then this rule will change the session management to use the tokens identified.</p>",
+					"instances":[ 
+						{
+							"id": "9",
+							"uri": "https://clinica-pediatrica-wr1u.onrender.com",
+							"method": "GET",
+							"param": "clinica-pediatrica-session",
+							"attack": "",
+							"evidence": "eyJpdiI6IjgvbmhTa0lNZFNsVUZNemFQTlN4WHc9PSIsInZhbHVlIjoibkxSREg3MSsrN2VKV0pXeTVXN1ZuK0hvMi9LMEh2THVxTHY0UkFoYjN5ZTZkclZQbnhyczNlSG9veVNnQm45NXZCZEw4WlFZNVJ3cGRSZEphSnY1T2N6WlpWNHRqeGU2amZsdkt5VHU1NnVOZjB1eTlnVTJpTTN2cW1Qc0FNbkYiLCJtYWMiOiJjYWU3ODU0OTdkMTIzNjQzMTgwMzRjN2YzOTFhYzhkMjdhNzdjMjc1YzJhY2M4MTZkYzNjNjQyZjY3MTM3MDhlIiwidGFnIjoiIn0%3D",
+							"otherinfo": "\ncookie:clinica-pediatrica-session\ncookie:XSRF-TOKEN"
+						},
+						{
+							"id": "12",
+							"uri": "https://clinica-pediatrica-wr1u.onrender.com",
+							"method": "GET",
+							"param": "clinica-pediatrica-session",
+							"attack": "",
+							"evidence": "eyJpdiI6ImM5Rk82R1pXWDlWck5Pa2hNMXNtY0E9PSIsInZhbHVlIjoiZmFtR05qRFRObW9hbm85WXRRaS9La0hBNnZSYkRObTBIRjI2a0pOQ1pCSzJtN2lmVTJkTWxiTHVMeDFSejFiV2VWUVkxNFo3bHlreGM2ZWIzUWxpcEJhU3lpR2t3dGJEZXNlZStkMU1kU0NQdnF2ZVlJZmJOc2Rmb3RwRzZHY0oiLCJtYWMiOiIyMTM1MTg3MGNkMmM2ZjczM2ZkZWI0NGYyOWRkZDk3OWMxMzE1ZTBlNDI5ODg2MTQwNjdiN2M0OGQ5N2JlZWJiIiwidGFnIjoiIn0%3D",
+							"otherinfo": "\ncookie:clinica-pediatrica-session\ncookie:XSRF-TOKEN"
+						},
+						{
+							"id": "22",
+							"uri": "https://clinica-pediatrica-wr1u.onrender.com/",
+							"method": "GET",
+							"param": "clinica-pediatrica-session",
+							"attack": "",
+							"evidence": "eyJpdiI6ImNPZyt4VzdLRW41d0k1b1d6QTRic2c9PSIsInZhbHVlIjoiTFhuZVRKK29JVXdDVjNvclFibTR3dVBPcGRoY0JVd2VvcEMzdDdOdVZWNVpRbWVFVXQrNDgrVTREdEM4UWhYNDZsZFhZTGdSNTFlNmVYcThEK05ybHordjN4c3BtbytQZ0txbUNEVHh0eGJBaHpVZFdZbCtXUkUxbnNXVERkdXAiLCJtYWMiOiI3N2Q3MDBkN2YzYzA3M2JiY2VhZTVlZmZmMGQ1MDBmMDEwZjE0NzVmNGUwYzBkNjIyNDBkNzI1YWFmYWEyYWI4IiwidGFnIjoiIn0%3D",
+							"otherinfo": "\ncookie:clinica-pediatrica-session\ncookie:XSRF-TOKEN"
+						},
+						{
+							"id": "35",
+							"uri": "https://clinica-pediatrica-wr1u.onrender.com/login",
+							"method": "GET",
+							"param": "clinica-pediatrica-session",
+							"attack": "",
+							"evidence": "eyJpdiI6Im9yQ09Pb0hwZHVsRXF6VDhxWDNZQ2c9PSIsInZhbHVlIjoiNlNjSG5PSEFpSkVUU3JsdTBzKy95ZXJHcm1OcEk2YXE5NWNJc3hUV3JMVlF0ZnVNOUhrSnZKWXVNL2ZpeVB1ZS9KT0svWVF0azczZnNzbitROTlOOE1jeXh2OXhmb0lpYkFTYk5INW1Qc090S0tlTjdXa2NMZUxjdFV2MDhzSEQiLCJtYWMiOiI5ZTk5ZjRiMTRlNGQyNzI0ZjgxNWVlNGQ0YjhhZjgwM2JlNzViMTkyMTIyODAxOTBmYmExZmZjMDhhODYyMzllIiwidGFnIjoiIn0%3D",
+							"otherinfo": "\ncookie:clinica-pediatrica-session\ncookie:XSRF-TOKEN"
+						},
+						{
+							"id": "15",
+							"uri": "https://clinica-pediatrica-wr1u.onrender.com/panel",
+							"method": "GET",
+							"param": "clinica-pediatrica-session",
+							"attack": "",
+							"evidence": "eyJpdiI6ImZ1NklEQS9GbWJselJTSnBTQmVKaXc9PSIsInZhbHVlIjoiZkxESHd1Q2wvMVZGYURaMUZHYnFXOWhhemk2czNnK2laeE4yN2ZLeU53QjVBcFZETlVRQkxoWmZwL1RJeWZDWWxITU8rRGtMcXdaWXhIRWs4K3ljZGFUbUtMMkdSOGx1ZDVBbXlDOFlwOE5UdGM3Y1pJR2syeFlpVC9lYWRqdFIiLCJtYWMiOiJhZTFiMGRjNjE2ZWQyNjNiOWFjMjFiMTUwNzI1YjgwOWMxYzQ0M2RjZTg0MzYyYzYwYTJmMWYwZDA0MWQzY2ViIiwidGFnIjoiIn0%3D",
+							"otherinfo": "\ncookie:clinica-pediatrica-session\ncookie:XSRF-TOKEN"
+						},
+						{
+							"id": "37",
+							"uri": "https://clinica-pediatrica-wr1u.onrender.com/login",
+							"method": "POST",
+							"param": "clinica-pediatrica-session",
+							"attack": "",
+							"evidence": "eyJpdiI6ImkxMzA5cWpBTVdVZkdPeGxxOUlPU1E9PSIsInZhbHVlIjoibEtLWklFZFZmbTlHcFJHZDNqRkgrOEc1Z2ZoMTcxK0VERTF4ZVEwNkFaRC9saS9OWTByWStaMEsxdzVlWmlLZzhMRk9SbGd1SC95alFBQUZrVUtONGNNbHprbjZtVmZPZ0FkY1NnUHp5YVQ3RkhyMGJwa1NVL3dNU2RrdHg3VWkiLCJtYWMiOiJlN2FhNjlhOWIzNmE3NGU1MzRlZDUxOWFjZDlhNTZiZTRiZWFmYWUwNzQ0YzEwMjNmYjlmOTRjNDA4ZDZiZTg0IiwidGFnIjoiIn0%3D",
+							"otherinfo": "\ncookie:clinica-pediatrica-session\ncookie:XSRF-TOKEN"
+						}
+					],
+					"count": "6",
+					"solution": "<p>This is an informational alert rather than a vulnerability and so there is nothing to fix.</p>",
+					"otherinfo": "<p></p><p>cookie:clinica-pediatrica-session</p><p>cookie:XSRF-TOKEN</p>",
+					"reference": "<p>https://www.zaproxy.org/docs/desktop/addons/authentication-helper/session-mgmt-id</p>",
+					"cweid": "-1",
+					"wascid": "-1",
+					"sourceid": "7"
+				}
+			]
+		}
+	],
+	"sequences":[
+	]
+
+}

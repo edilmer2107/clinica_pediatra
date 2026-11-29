@@ -1,0 +1,28 @@
+# Plan OWASP ZAP 2.16.1 — escaneo PASIVO (baseline) del despliegue público en Render, sin autenticación
+env:
+  contexts:
+    - name: clinica-render
+      urls: ["https://clinica-pediatrica-wr1u.onrender.com"]
+      includePaths: ["https://clinica-pediatrica-wr1u.onrender.com.*"]
+  parameters:
+    failOnError: false
+    progressToStdout: true
+jobs:
+  - type: spider
+    parameters:
+      context: clinica-render
+      maxDuration: 2
+  - type: passiveScan-wait
+    parameters:
+      maxDuration: 5
+  - type: report
+    parameters:
+      template: traditional-html
+      reportDir: "/home/user/clinica_pediatra/docs/pruebas/zap"
+      reportFile: "zap_baseline_render.html"
+      reportTitle: "OWASP ZAP — Baseline pasivo (Render) — Clínica Pediátrica v1.0.2"
+  - type: report
+    parameters:
+      template: traditional-json
+      reportDir: "/home/user/clinica_pediatra/docs/pruebas/zap"
+      reportFile: "zap_baseline_render.json"
