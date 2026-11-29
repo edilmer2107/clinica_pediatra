@@ -231,7 +231,7 @@ const diagnostico = [
   ...figura('Cuenta única del paciente con servicios médicos y medicamentos', '11_cuenta_unica.png', 'Todos los cargos se consolidan en un solo comprobante con IGV incluido.'),
   ...figura('Portal de tutores con visibilidad familiar', '12_portal.png', 'El tutor visualiza a todos sus hijos vinculados desde una sola cuenta.'),
   h2('Versión evaluada, despliegue y condiciones de acceso'),
-  p(['La versión sometida a evaluación es la ', ['1.0.2', { bold: true }], `, identificada en el repositorio con la etiqueta v1.0.2 (commit 00984d8) y publicada en ${REPO}/releases/tag/v1.0.2. Esta versión se mantiene sin cambios durante la ejecución de las pruebas; las correcciones de defectos se publicarán como versión 1.1.0 y se aplicarán las re-pruebas correspondientes.`]),
+  p(['La versión sometida a evaluación es la ', ['1.0.2', { bold: true }], `, identificada en el repositorio con la etiqueta v1.0.2 (commit 566d8c4) y publicada en ${REPO}/releases/tag/v1.0.2. Esta versión se mantiene sin cambios durante la ejecución de las pruebas; las correcciones de defectos se publicarán como versión 1.1.0 y se aplicarán las re-pruebas correspondientes.`]),
   p('La versión incluye un manual de usuario integrado en el propio sistema (menú General, opción Manual de usuario), con instrucciones paso a paso por módulo y rol, capturas de pantalla y descarga en PDF, además de una guía específica dentro del portal de tutores.'),
   p(`El sistema está desplegado en un contenedor Docker (PHP 8.3 con Apache) en la plataforma Render, con base de datos PostgreSQL gestionada y acceso por HTTPS en ${URL}. Los datos cargados son ficticios y se generan mediante los seeders del proyecto: 20 pacientes, sus tutores, mediciones, vacunas, citas, consultas, recetas, dispensaciones y comprobantes. No se utilizan datos personales reales. La Tabla 6 presenta las cuentas de prueba.`),
   ...tabla('Cuentas de prueba por rol', ['Rol', 'Correo', 'Contraseña'], [
@@ -258,6 +258,9 @@ const diagnostico = [
   ], [22, 30, 28, 20], 'Elaboración propia. Se evaluó la API de consulta de DNI de Decolecta, pero su servicio de identidad solo se ofrece mediante acuerdos privados, por lo que no se integró.'),
   p('En la pasarela de pagos, el sistema crea una preferencia de pago con el saldo del comprobante y redirige al pagador al checkout seguro de Mercado Pago, de modo que la clínica no recibe ni almacena datos de tarjetas. Al retornar al sistema o al recibir la notificación (webhook), el pago se confirma consultando la API de Mercado Pago, sin confiar en los parámetros recibidos; la notificación se valida con la firma HMAC-SHA256 indicada por el proveedor y el pago aprobado se registra una sola vez en el comprobante (Mercado Pago, 2026). La Figura 11 muestra la pantalla de administración de integraciones.'),
   ...figura('Pantalla de APIs e integraciones del sistema', '17_api.png', 'Desde esta pantalla el administrador consulta el estado de cada API y emite o revoca los tokens de acceso a la API REST propia.'),
+  h2('Identidad visual e interfaz'),
+  p('La aplicación cuenta con un logotipo propio que combina la cruz médica, el rostro de un niño y una mano que lo protege, en los colores azul (#0C5899) y turquesa (#029A98) (Figura 12). Estos colores se utilizan en toda la interfaz, junto con la tipografía Inter, una barra lateral con íconos por módulo y componentes uniformes (tarjetas, tablas, insignias de estado y botones). El logotipo se incluye también en el ícono del navegador, los correos enviados a los tutores y los documentos PDF que genera el sistema (recetas, comprobantes, resultados, reportes y manual de usuario).'),
+  ...figura('Logotipo del sistema', '18_logo.png', 'Elaboración propia.', 180),
   h2('Funcionalidades incluidas y excluidas del alcance de pruebas'),
   p('El alcance definitivo se establece en el Plan Maestro de Pruebas. De manera general, se incluyen en las pruebas las funciones de los cinco módulos con reglas de negocio y cálculos (Tabla 5). Se excluyen o se prueban de forma limitada los componentes que dependen de servicios de terceros o del entorno gratuito, los cuales se declaran expresamente en la Tabla 10.'),
   salto(),
@@ -270,7 +273,7 @@ const pmp = [
   ...tabla('Identificación y control del Plan Maestro de Pruebas', ['Campo', 'Descripción'], [
     ['Proyecto', 'Aplicación de pruebas de software y evaluación de la calidad'],
     ['Aplicación', 'Sistema Web para Clínica Pediátrica con Farmacia Integrada'],
-    ['Versión de la aplicación', '1.0.2 (etiqueta v1.0.2, commit 00984d8)'],
+    ['Versión de la aplicación', '1.0.2 (etiqueta v1.0.2, commit 566d8c4)'],
     ['URL del entorno de pruebas', URL],
     ['Fecha de elaboración', '30 de noviembre de 2026'],
     ['Versión del documento', '1.0'],
