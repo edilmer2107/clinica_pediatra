@@ -1,0 +1,12 @@
+# Pruebas de la API REST HL7 FHIR R4 (Sanctum)
+actor: ApiTester
+modules:
+    enabled:
+        - Laravel:
+            environment_file: .env.codecept
+            cleanup: true
+        - REST:
+            depends: Laravel
+            part: Json
+        - Asserts
+        - \Tests\Codeception\Support\Helper\Clinica

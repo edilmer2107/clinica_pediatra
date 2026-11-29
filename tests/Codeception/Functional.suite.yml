@@ -1,0 +1,9 @@
+# Pruebas funcionales por rol (in-process con el módulo Laravel, BD clinica_codecept con datos demo)
+actor: FunctionalTester
+modules:
+    enabled:
+        - Laravel:
+            environment_file: .env.codecept
+            cleanup: true
+        - Asserts
+        - \Tests\Codeception\Support\Helper\Clinica

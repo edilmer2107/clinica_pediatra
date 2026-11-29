@@ -1,0 +1,8 @@
+# Pruebas de aceptación vía HTTP real (PhpBrowser). URL configurable con CLINICA_URL.
+actor: AcceptanceTester
+modules:
+    enabled:
+        - PhpBrowser:
+            url: '%CLINICA_URL%'
+            timeout: 60
+        - Asserts
