@@ -51,7 +51,7 @@
                                     <form method="POST" action="{{ route('lotes.estado', $lote) }}" class="flex gap-1">
                                         @csrf @method('PATCH')
                                         <input type="hidden" name="estado" value="{{ $lote->estado === 'activo' ? 'cuarentena' : 'activo' }}">
-                                        <input name="motivo" required placeholder="Motivo" class="form-input w-28 py-1 text-xs">
+                                        <input aria-label="Motivo" name="motivo" required placeholder="Motivo" class="form-input w-28 py-1 text-xs">
                                         <button class="btn-secondary btn-sm">{{ $lote->estado === 'activo' ? 'Cuarentena' : 'Liberar' }}</button>
                                     </form>
                                 @endif

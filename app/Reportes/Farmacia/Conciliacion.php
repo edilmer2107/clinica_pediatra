@@ -18,7 +18,7 @@ class Conciliacion extends Reporte
 
     public function descripcion(): string
     {
-        return 'Comparación del stock del sistema con el conteo físico. Meta de consistencia ≥ 99 %.';
+        return 'Comparación del stock del sistema con el conteo físico. Meta de consistencia superior al 99 %.';
     }
 
     public function filtros(): array
@@ -61,7 +61,7 @@ class Conciliacion extends Reporte
             'Lotes' => count($filas),
             'Stock teórico' => $teorico,
             'Σ |diferencias|' => $dif,
-            'Consistencia' => number_format($consistencia, 2).' % '.($consistencia >= ConciliacionService::META_CONSISTENCIA ? '(cumple)' : '(NO cumple)'),
+            'Consistencia' => number_format($consistencia, 2).' % '.(ConciliacionService::cumpleMeta($consistencia) ? '(cumple)' : '(NO cumple)'),
         ];
     }
 }

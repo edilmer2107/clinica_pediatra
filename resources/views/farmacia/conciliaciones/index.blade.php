@@ -14,7 +14,7 @@
         @forelse ($conteos as $c)
             <tr>
                 <td>{{ $c->id }}</td><td>{{ $c->fecha->format('d/m/Y') }}</td><td>{{ $c->stock_teorico_total }}</td><td>{{ $c->stock_fisico_total }}</td>
-                <td>@if (! is_null($c->consistencia))<span class="{{ $c->consistencia >= 99 ? 'badge-green' : 'badge-red' }}">{{ number_format($c->consistencia, 2) }} %</span>@else — @endif</td>
+                <td>@if (! is_null($c->consistencia))<span class="{{ \App\Services\Farmacia\ConciliacionService::cumpleMeta($c->consistencia) ? 'badge-green' : 'badge-red' }}">{{ number_format($c->consistencia, 2) }} %</span>@else — @endif</td>
                 <td><span class="{{ $c->estado === 'cerrado' ? 'badge-gray' : 'badge-yellow' }}">{{ ucfirst($c->estado) }}</span></td>
                 <td>{{ $c->user?->name }}</td>
                 <td class="text-right"><a href="{{ route('conciliaciones.show', $c) }}" class="btn-secondary btn-sm">{{ $c->estado === 'cerrado' ? 'Ver' : 'Continuar' }}</a></td>

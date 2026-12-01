@@ -6,7 +6,7 @@
 <div class="grid gap-4 lg:grid-cols-3">
     <div class="card lg:col-span-2">
         <div class="card-header"><div><h2 class="card-title">Boleta de venta electrónica {{ $factura->numero }}</h2><p class="text-xs text-slate-500">Emitida {{ $factura->fecha_emision->format('d/m/Y') }} · vence {{ $factura->fecha_vencimiento->format('d/m/Y') }}</p></div>
-            <div class="no-print flex gap-2"><a href="{{ route('facturas.pdf', $factura) }}" class="btn-secondary btn-sm">PDF</a><button onclick="window.print()" class="btn-secondary btn-sm">Imprimir</button></div></div>
+            <div class="no-print flex gap-2"><a href="{{ route('facturas.pdf', $factura) }}" class="btn-secondary btn-sm">PDF</a><button data-imprimir class="btn-secondary btn-sm">Imprimir</button></div></div>
         @if ($factura->estado === 'anulada')<div class="alert-error m-5">ANULADA el {{ $factura->anulada_at->format('d/m/Y H:i') }}. Motivo: {{ $factura->motivo_anulacion }}</div>@endif
         <dl class="card-body grid grid-cols-2 gap-2 text-sm">
             <dt class="text-slate-500">Paciente</dt><dd>{{ $factura->patient->nombre_completo }} ({{ $factura->patient->historia_clinica }})</dd>
@@ -33,7 +33,7 @@
             <form method="POST" action="{{ route('facturas.pagar', $factura) }}" class="space-y-2 border-t border-slate-200 p-5">@csrf
                 <input type="number" step="0.01" min="0.01" max="{{ $factura->saldo() }}" name="monto" value="{{ $factura->saldo() }}" class="form-input" required aria-label="Monto">
                 <select name="metodo" class="form-input" aria-label="Método">@foreach (['efectivo', 'tarjeta', 'yape', 'plin', 'transferencia'] as $m)<option value="{{ $m }}">{{ ucfirst($m) }}</option>@endforeach</select>
-                <input name="referencia" placeholder="N° de operación (opcional)" class="form-input">
+                <input aria-label="N° de operación (opcional)" name="referencia" placeholder="N° de operación (opcional)" class="form-input">
                 <button class="btn-success w-full">Registrar pago</button></form>
             @endcan @endif
         </div>
@@ -59,8 +59,8 @@
             </div>
         </div>
         @if ($factura->estado !== 'anulada')@can('facturacion.anular')
-        <form method="POST" action="{{ route('facturas.anular', $factura) }}" class="card" onsubmit="return confirm('¿Anular el comprobante? Esta acción queda registrada en la auditoría.')">@csrf @method('PATCH')
-            <div class="card-body space-y-2"><input name="motivo" required minlength="5" placeholder="Motivo de anulación" class="form-input"><button class="btn-danger w-full">Anular comprobante</button></div></form>
+        <form method="POST" action="{{ route('facturas.anular', $factura) }}" class="card" data-confirmar="¿Anular el comprobante? Esta acción queda registrada en la auditoría.">@csrf @method('PATCH')
+            <div class="card-body space-y-2"><input aria-label="Motivo de anulación" name="motivo" required minlength="5" placeholder="Motivo de anulación" class="form-input"><button class="btn-danger w-full">Anular comprobante</button></div></form>
         @endcan @endif
     </div>
 </div>

@@ -12,7 +12,7 @@
 <div class="card">
     <div class="card-header"><h2 class="card-title">Cargos pendientes de facturar ({{ $pendientes->count() }})</h2>
         @if ($cuenta->estado === 'abierta' && $pendientes->isNotEmpty())@can('facturacion.gestionar')
-            <form method="POST" action="{{ route('cuentas.facturar', $cuenta) }}" class="flex gap-2" onsubmit="return confirm('¿Emitir el comprobante consolidado?')">@csrf
+            <form method="POST" action="{{ route('cuentas.facturar', $cuenta) }}" class="flex gap-2" data-confirmar="¿Emitir el comprobante consolidado?">@csrf
                 <select name="tutor_id" class="form-input w-60" aria-label="Cliente">@foreach ($cuenta->patient->tutors as $t)<option value="{{ $t->id }}">{{ $t->nombre_completo }} · DNI {{ $t->dni }}</option>@endforeach</select>
                 <button class="btn-primary">Emitir comprobante único</button></form>
         @endcan @endif

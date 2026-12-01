@@ -50,7 +50,7 @@
 @endif
 
 @push('scripts')
-<script>
+<script nonce="{{ \Illuminate\Support\Facades\Vite::cspNonce() }}">
 document.addEventListener('DOMContentLoaded', () => {
     const graficos = @json($graficos);
     const estilos = { P3: '#e4572e', P15: '#f3a712', P50: '#17a589', P85: '#f3a712', P97: '#e4572e' };

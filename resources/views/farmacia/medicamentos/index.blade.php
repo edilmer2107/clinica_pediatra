@@ -6,8 +6,8 @@
 <div class="card">
     <div class="card-header flex-wrap">
         <form method="GET" class="flex flex-wrap items-end gap-2">
-            <input type="search" name="buscar" value="{{ $buscar }}" placeholder="Nombre, principio activo o código" class="form-input w-72">
-            <select name="tipo" class="form-input w-44">
+            <input aria-label="Nombre, principio activo o código" type="search" name="buscar" value="{{ $buscar }}" placeholder="Nombre, principio activo o código" class="form-input w-72">
+            <select aria-label="Filtrar por tipo" name="tipo" class="form-input w-44">
                 <option value="">Todos</option>
                 <option value="controlados" @selected($tipo === 'controlados')>Controlados</option>
                 <option value="vacunas" @selected($tipo === 'vacunas')>Vacunas</option>

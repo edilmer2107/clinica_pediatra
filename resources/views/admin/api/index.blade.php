@@ -60,7 +60,7 @@
             <tr><td>{{ $t->name }}</td><td class="text-xs">{{ $t->tokenable?->name }}</td><td class="text-xs">{{ implode(', ', $t->abilities ?? []) }}</td><td>{{ $t->created_at->format('d/m/Y H:i') }}</td>
                 <td>{{ $t->last_used_at?->format('d/m/Y H:i') ?? '—' }}</td>
                 <td>@if ($t->expires_at)<span class="{{ $t->expires_at->isPast() ? 'badge-red' : 'badge-gray' }}">{{ $t->expires_at->format('d/m/Y') }}</span>@else — @endif</td>
-                <td class="text-right"><form method="POST" action="{{ route('api-tokens.destroy', $t) }}" onsubmit="return confirm('¿Revocar este token?')">@csrf @method('DELETE')<button class="btn-danger btn-sm">Revocar</button></form></td></tr>
+                <td class="text-right"><form method="POST" action="{{ route('api-tokens.destroy', $t) }}" data-confirmar="¿Revocar este token?">@csrf @method('DELETE')<button class="btn-danger btn-sm">Revocar</button></form></td></tr>
         @empty
             <tr><td colspan="7" class="py-6 text-center text-slate-500">No hay tokens emitidos.</td></tr>
         @endforelse

@@ -66,7 +66,7 @@
             <form method="POST" action="{{ route('laboratorio.store', $consulta) }}" class="space-y-3 border-t border-slate-200 p-5">
                 @csrf
                 <div class="grid gap-1 text-sm md:grid-cols-2">@foreach ($examenes as $e)<label class="flex items-center gap-2"><input type="checkbox" name="examenes[]" value="{{ $e->id }}"> {{ $e->nombre }} <span class="text-xs text-slate-500">({{ $e->tipo }})</span></label>@endforeach</div>
-                <div class="flex flex-wrap gap-2"><select name="prioridad" class="form-input w-36"><option value="rutina">Rutina</option><option value="urgente">Urgente</option></select><input name="indicaciones" placeholder="Indicaciones" class="form-input flex-1"><button class="btn-primary">Generar orden</button></div>
+                <div class="flex flex-wrap gap-2"><select aria-label="Prioridad de la orden" name="prioridad" class="form-input w-36"><option value="rutina">Rutina</option><option value="urgente">Urgente</option></select><input aria-label="Indicaciones" name="indicaciones" placeholder="Indicaciones" class="form-input flex-1"><button class="btn-primary">Generar orden</button></div>
             </form>
             @endif @endcan
         </div>

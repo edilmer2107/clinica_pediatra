@@ -4,7 +4,7 @@
 
 @section('content')
 <div class="card max-w-4xl">
-    <div class="card-header"><h2 class="card-title">Comprobante de dispensación</h2><button onclick="window.print()" class="btn-secondary btn-sm no-print">Imprimir</button></div>
+    <div class="card-header"><h2 class="card-title">Comprobante de dispensación</h2><button data-imprimir class="btn-secondary btn-sm no-print">Imprimir</button></div>
     <dl class="card-body grid grid-cols-2 gap-2 text-sm md:grid-cols-4">
         <dt class="text-slate-500">Fecha</dt><dd>{{ $dispensacion->fecha->format('d/m/Y H:i') }}</dd>
         <dt class="text-slate-500">Receta</dt><dd>{{ $dispensacion->prescription->codigo }}</dd>

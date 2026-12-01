@@ -41,7 +41,7 @@
                                 <a href="{{ route('citas.reprogramar.edit', $c) }}" class="btn-secondary btn-sm">Reprogramar</a>
                                 @if ($c->fecha_hora->isPast())<form method="POST" action="{{ route('citas.no_asistio', $c) }}" class="inline">@csrf @method('PATCH')<button class="btn-secondary btn-sm">No asistió</button></form>@endif
                                 <button type="button" class="btn-danger btn-sm" @click="cancelar = !cancelar">Cancelar</button>
-                                <form x-show="cancelar" x-cloak method="POST" action="{{ route('citas.cancelar', $c) }}" class="mt-2 flex justify-end gap-1">@csrf @method('PATCH')<input name="motivo" required placeholder="Motivo de cancelación" class="form-input w-52 py-1 text-xs"><button class="btn-danger btn-sm">Confirmar cancelación</button></form>
+                                <form x-show="cancelar" x-cloak method="POST" action="{{ route('citas.cancelar', $c) }}" class="mt-2 flex justify-end gap-1">@csrf @method('PATCH')<input aria-label="Motivo de cancelación" name="motivo" required placeholder="Motivo de cancelación" class="form-input w-52 py-1 text-xs"><button class="btn-danger btn-sm">Confirmar cancelación</button></form>
                             @endcan
                         @endif
                     </td>

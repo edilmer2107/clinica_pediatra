@@ -12,7 +12,7 @@
                                 <div class="flex items-center justify-between gap-2">
                                     <span>{{ $h['hito']->descripcion }} <span class="text-xs text-slate-500">({{ $h['hito']->edad_esperada_meses }}-{{ $h['hito']->edad_limite_meses }} m)</span></span>
                                     @can('ficha.editar')
-                                    <select name="hitos[{{ $h['hito']->id }}]" class="form-input w-28 py-1 text-xs">
+                                    <select aria-label="Estado del hito" name="hitos[{{ $h['hito']->id }}]" class="form-input w-28 py-1 text-xs">
                                         <option value="">—</option>
                                         <option value="1" @selected($h['evaluacion']?->logrado === true)>Logrado</option>
                                         <option value="0" @selected($h['evaluacion']?->logrado === false)>No logrado</option>

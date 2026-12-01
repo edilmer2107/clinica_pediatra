@@ -17,6 +17,15 @@ class ConciliacionService
 {
     public const META_CONSISTENCIA = 99.0;
 
+    /**
+     * DEF-001 (v1.1.0): el requisito exige una consistencia SUPERIOR al 99 %;
+     * exactamente 99,00 % no cumple.
+     */
+    public static function cumpleMeta(?float $consistencia): bool
+    {
+        return ! is_null($consistencia) && $consistencia > self::META_CONSISTENCIA;
+    }
+
     public function __construct(
         private readonly InventarioService $inventario,
         private readonly AuditService $audit,

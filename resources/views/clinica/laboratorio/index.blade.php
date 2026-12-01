@@ -4,7 +4,7 @@
 
 @section('content')
 <div class="card">
-    <div class="card-header"><form method="GET" class="flex gap-2"><select name="estado" class="form-input w-48">@foreach (['solicitada' => 'Pendientes', 'completada' => 'Completadas', 'todas' => 'Todas'] as $k => $v)<option value="{{ $k }}" @selected(request('estado', 'solicitada') === $k)>{{ $v }}</option>@endforeach</select><button class="btn-secondary">Filtrar</button></form></div>
+    <div class="card-header"><form method="GET" class="flex gap-2"><label for="f_estado" class="sr-only">Filtrar por estado</label><select id="f_estado" name="estado" class="form-input w-48">@foreach (['solicitada' => 'Pendientes', 'completada' => 'Completadas', 'todas' => 'Todas'] as $k => $v)<option value="{{ $k }}" @selected(request('estado', 'solicitada') === $k)>{{ $v }}</option>@endforeach</select><button class="btn-secondary">Filtrar</button></form></div>
     <table class="table">
         <thead><tr><th>Orden</th><th>Fecha</th><th>Paciente</th><th>Médico</th><th>Exámenes</th><th>Prioridad</th><th>Estado</th><th></th></tr></thead>
         <tbody>

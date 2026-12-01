@@ -4,7 +4,7 @@
 
 @section('content')
 <div class="card">
-    <div class="card-header"><form method="GET" class="flex gap-2"><input type="search" name="buscar" value="{{ $buscar }}" placeholder="DNI o nombre" class="form-input w-72"><button class="btn-secondary">Buscar</button></form></div>
+    <div class="card-header"><form method="GET" class="flex gap-2"><input aria-label="DNI o nombre" type="search" name="buscar" value="{{ $buscar }}" placeholder="DNI o nombre" class="form-input w-72"><button class="btn-secondary">Buscar</button></form></div>
     <table class="table">
         <thead><tr><th>DNI</th><th>Tutor</th><th>Celular</th><th>Correo</th><th>Pacientes</th><th>Portal</th><th></th></tr></thead>
         <tbody>

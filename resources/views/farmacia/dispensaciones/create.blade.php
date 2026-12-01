@@ -28,7 +28,7 @@
                     <td>{{ $item->cantidadPendiente() }} {{ $item->medication->unidad }}</td>
                     <td>
                         @if ($item->cantidadPendiente() > 0)
-                            <select name="lineas[{{ $i }}][lot_id]" class="form-input">
+                            <label for="f_{{ $i }}_lote" class="sr-only">Lote a dispensar</label><select id="f_{{ $i }}_lote" name="lineas[{{ $i }}][lot_id]" class="form-input">
                                 @forelse ($lotes[$item->id] as $k => $lote)
                                     <option value="{{ $lote->id }}" @selected(old("lineas.$i.lot_id") == $lote->id)>{{ $lote->numero_lote }} · vence {{ $lote->fecha_vencimiento->format('d/m/Y') }} · stock {{ $lote->cantidad_actual }} · {{ $lote->ubicacion }}{{ $k === 0 ? ' (FEFO)' : '' }}</option>
                                 @empty
@@ -41,7 +41,7 @@
                     </td>
                     <td>
                         @if ($item->cantidadPendiente() > 0)
-                            <input type="number" min="0" max="{{ $item->cantidadPendiente() }}" name="lineas[{{ $i }}][cantidad]" value="{{ old("lineas.$i.cantidad", $item->cantidadPendiente()) }}" class="form-input w-24">
+                            <input aria-label="Cantidad a dispensar" type="number" min="0" max="{{ $item->cantidadPendiente() }}" name="lineas[{{ $i }}][cantidad]" value="{{ old("lineas.$i.cantidad", $item->cantidadPendiente()) }}" class="form-input w-24">
                         @else
                             <input type="hidden" name="lineas[{{ $i }}][cantidad]" value="0">—
                         @endif

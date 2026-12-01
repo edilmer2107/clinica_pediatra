@@ -5,7 +5,7 @@
 @section('content')
 <div class="card">
     <div class="card-header">
-        <form method="GET" class="flex gap-2"><input type="search" name="buscar" value="{{ $buscar }}" placeholder="Nombre, HC, DNI del paciente o tutor" class="form-input w-80"><button class="btn-secondary">Buscar</button></form>
+        <form method="GET" class="flex gap-2"><input aria-label="Nombre, HC, DNI del paciente o tutor" type="search" name="buscar" value="{{ $buscar }}" placeholder="Nombre, HC, DNI del paciente o tutor" class="form-input w-80"><button class="btn-secondary">Buscar</button></form>
         @can('pacientes.gestionar')<a href="{{ route('pacientes.create') }}" class="btn-primary">Registrar paciente</a>@endcan
     </div>
     <div class="overflow-x-auto">

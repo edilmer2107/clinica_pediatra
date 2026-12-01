@@ -11,7 +11,7 @@
                         <div class="text-xs text-slate-500">{{ $t->pivot->puede_retirar_medicamentos ? 'Autorizado a retirar medicamentos' : 'No autorizado a retirar medicamentos' }}</div>
                     </div>
                     @can('pacientes.gestionar')
-                        <form method="POST" action="{{ route('pacientes.tutores.desvincular', [$paciente, $t]) }}" onsubmit="return confirm('¿Desvincular a este tutor?')">@csrf @method('DELETE')<button class="btn-secondary btn-sm">Desvincular</button></form>
+                        <form method="POST" action="{{ route('pacientes.tutores.desvincular', [$paciente, $t]) }}" data-confirmar="¿Desvincular a este tutor?">@csrf @method('DELETE')<button class="btn-secondary btn-sm">Desvincular</button></form>
                     @endcan
                 </li>
             @endforeach
@@ -21,12 +21,12 @@
             @csrf
             <div class="md:col-span-3"><button type="button" class="btn-secondary btn-sm" @click="abierto = !abierto">+ Vincular otro tutor</button></div>
             <template x-if="abierto"><div class="contents">
-                <div><label class="form-label">DNI *</label><input name="dni" class="form-input" required maxlength="8"></div>
-                <div><label class="form-label">Nombres</label><input name="nombres" class="form-input"></div>
-                <div><label class="form-label">Apellidos</label><input name="apellidos" class="form-input"></div>
-                <div><label class="form-label">Celular</label><input name="telefono" class="form-input" maxlength="9"></div>
-                <div><label class="form-label">Correo</label><input name="email" type="email" class="form-input"></div>
-                <div><label class="form-label">Parentesco *</label><select name="parentesco" class="form-input">@foreach (\App\Http\Controllers\Pacientes\PacienteController::PARENTESCOS as $p)<option>{{ $p }}</option>@endforeach</select></div>
+                <div><label for="vincular_dni" class="form-label">DNI *</label><input id="vincular_dni" name="dni" class="form-input" required maxlength="8"></div>
+                <div><label for="vincular_nombres" class="form-label">Nombres</label><input id="vincular_nombres" name="nombres" class="form-input"></div>
+                <div><label for="vincular_apellidos" class="form-label">Apellidos</label><input id="vincular_apellidos" name="apellidos" class="form-input"></div>
+                <div><label for="vincular_telefono" class="form-label">Celular</label><input id="vincular_telefono" name="telefono" class="form-input" maxlength="9"></div>
+                <div><label for="vincular_email" class="form-label">Correo</label><input id="vincular_email" name="email" type="email" class="form-input"></div>
+                <div><label for="vincular_parentesco" class="form-label">Parentesco *</label><select id="vincular_parentesco" name="parentesco" class="form-input">@foreach (\App\Http\Controllers\Pacientes\PacienteController::PARENTESCOS as $p)<option>{{ $p }}</option>@endforeach</select></div>
                 <label class="flex items-center gap-2 text-sm"><input type="hidden" name="es_principal" value="0"><input type="checkbox" name="es_principal" value="1"> Tutor principal</label>
                 <label class="flex items-center gap-2 text-sm"><input type="hidden" name="puede_retirar_medicamentos" value="0"><input type="checkbox" name="puede_retirar_medicamentos" value="1" checked> Puede retirar medicamentos</label>
                 <div class="text-right"><button class="btn-primary btn-sm">Vincular</button></div>
@@ -46,7 +46,7 @@
                     <td>{{ $c->aceptado_at?->format('d/m/Y H:i') }}</td><td class="text-xs">{{ $c->tutor->nombre_completo }}</td>
                     <td>{{ $c->acepta_tratamiento_datos ? '✔' : '✘' }}</td><td>{{ $c->acepta_atencion_medica ? '✔' : '✘' }}</td><td>{{ $c->acepta_notificaciones ? '✔' : '✘' }}</td>
                     <td>@if ($c->revocado_at)<span class="badge-red">Revocado</span>@else<span class="badge-green">Vigente v{{ $c->version }}</span>@endif</td>
-                    <td>@if (! $c->revocado_at)@can('pacientes.gestionar')<form method="POST" action="{{ route('consentimientos.revocar', $c) }}" onsubmit="return confirm('¿Revocar el consentimiento?')">@csrf @method('PATCH')<button class="btn-secondary btn-sm">Revocar</button></form>@endcan @endif</td>
+                    <td>@if (! $c->revocado_at)@can('pacientes.gestionar')<form method="POST" action="{{ route('consentimientos.revocar', $c) }}" data-confirmar="¿Revocar el consentimiento?">@csrf @method('PATCH')<button class="btn-secondary btn-sm">Revocar</button></form>@endcan @endif</td>
                 </tr>
             @empty
                 <tr><td colspan="7" class="py-4 text-center text-slate-500">Sin consentimientos.</td></tr>

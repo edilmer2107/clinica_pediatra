@@ -6,11 +6,11 @@
 <div class="card">
     <div class="card-header flex-wrap no-print">
         <form method="GET" class="flex flex-wrap gap-2">
-            <select name="medication_id" class="form-input w-72">
+            <label for="f_medication_id" class="sr-only">Medicamento</label><select id="f_medication_id" name="medication_id" class="form-input w-72">
                 @foreach ($controlados as $c)<option value="{{ $c->id }}" @selected($medicamento?->id === $c->id)>{{ $c->nombre }} {{ $c->concentracion }} — {{ ucfirst($c->tipo_control) }}</option>@endforeach
             </select>
-            <input type="date" name="desde" value="{{ request('desde') }}" class="form-input w-40">
-            <input type="date" name="hasta" value="{{ request('hasta') }}" class="form-input w-40">
+            <input aria-label="Fecha desde" type="date" name="desde" value="{{ request('desde') }}" class="form-input w-40">
+            <input aria-label="Fecha hasta" type="date" name="hasta" value="{{ request('hasta') }}" class="form-input w-40">
             <button class="btn-secondary">Ver libro</button>
         </form>
         @if ($medicamento)<a href="{{ route('reportes.show', ['reporte' => 'libro-controlados', 'medication_id' => $medicamento->id]) }}" class="btn-primary">Libro oficial (PDF/Excel)</a>@endif

@@ -9,7 +9,7 @@
         <div><h2 class="card-title">Receta electrónica {{ $receta->codigo }}</h2><p class="text-xs text-slate-500">{{ $receta->created_at->format('d/m/Y H:i') }} · Estado: {{ ucfirst($receta->estado) }}</p></div>
         <div class="flex gap-2 no-print">
             <a href="{{ route('recetas.pdf', $receta) }}" class="btn-secondary btn-sm">Descargar PDF</a>
-            <button onclick="window.print()" class="btn-secondary btn-sm">Imprimir</button>
+            <button data-imprimir class="btn-secondary btn-sm">Imprimir</button>
             @if ($receta->consultation)<a href="{{ route('consultas.show', $receta->consultation) }}" class="btn-secondary btn-sm">Ir a la consulta</a>@endif
         </div>
     </div>
@@ -38,8 +38,8 @@
                     <input type="number" step="any" name="dosis_indicada" value="{{ (float) $i->dosis_indicada }}" class="form-input w-24 py-1" aria-label="Dosis">
                     <select name="frecuencia_horas" class="form-input w-24 py-1" aria-label="Frecuencia">@foreach ([4, 6, 8, 12, 24] as $h)<option value="{{ $h }}" @selected($i->frecuencia_horas == $h)>c/{{ $h }} h</option>@endforeach</select>
                     <input type="number" name="duracion_dias" value="{{ $i->duracion_dias }}" class="form-input w-20 py-1" aria-label="Días">
-                    <input name="justificacion" placeholder="Justificación (si aplica)" class="form-input w-48 py-1">
-                    <input name="motivo" placeholder="Motivo del cambio *" required class="form-input w-48 py-1">
+                    <input aria-label="Justificación (si aplica)" name="justificacion" placeholder="Justificación (si aplica)" class="form-input w-48 py-1">
+                    <input aria-label="Motivo del cambio" name="motivo" placeholder="Motivo del cambio *" required class="form-input w-48 py-1">
                     <button class="btn-secondary btn-sm">Guardar</button>
                 </form>
             </td></tr>
@@ -49,8 +49,8 @@
     </table>
     @if ($receta->observaciones)<p class="px-5 py-3 text-sm whitespace-pre-line"><strong>Observaciones:</strong> {{ $receta->observaciones }}</p>@endif
     @if ($puedeEditar)
-        <form method="POST" action="{{ route('recetas.anular', $receta) }}" class="no-print flex justify-end gap-2 border-t border-slate-200 px-5 py-3" onsubmit="return confirm('¿Anular la receta?')">
-            @csrf @method('PATCH')<input name="motivo" required placeholder="Motivo de anulación" class="form-input w-72"><button class="btn-danger">Anular receta</button>
+        <form method="POST" action="{{ route('recetas.anular', $receta) }}" class="no-print flex justify-end gap-2 border-t border-slate-200 px-5 py-3" data-confirmar="¿Anular la receta?">
+            @csrf @method('PATCH')<input aria-label="Motivo de anulación" name="motivo" required placeholder="Motivo de anulación" class="form-input w-72"><button class="btn-danger">Anular receta</button>
         </form>
     @endif
 </div>

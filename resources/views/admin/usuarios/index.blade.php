@@ -4,8 +4,8 @@
 
 @section('content')
 <div class="card">
-    <div class="card-header"><form method="GET" class="flex gap-2"><input type="search" name="buscar" value="{{ request('buscar') }}" placeholder="Nombre o correo" class="form-input w-60">
-        <select name="rol" class="form-input w-48"><option value="">Todos los roles</option>@foreach ($roles as $k => $v)<option value="{{ $k }}" @selected(request('rol') === $k)>{{ $v }}</option>@endforeach</select><button class="btn-secondary">Filtrar</button></form>
+    <div class="card-header"><form method="GET" class="flex gap-2"><input aria-label="Nombre o correo" type="search" name="buscar" value="{{ request('buscar') }}" placeholder="Nombre o correo" class="form-input w-60">
+        <label for="f_rol" class="sr-only">Filtrar por rol</label><select id="f_rol" name="rol" class="form-input w-48"><option value="">Todos los roles</option>@foreach ($roles as $k => $v)<option value="{{ $k }}" @selected(request('rol') === $k)>{{ $v }}</option>@endforeach</select><button class="btn-secondary">Filtrar</button></form>
         <a href="{{ route('usuarios.create') }}" class="btn-primary">Nuevo usuario</a></div>
     <table class="table">
         <thead><tr><th>Nombre</th><th>Correo</th><th>Rol</th><th>Colegiatura</th><th>Último acceso</th><th>Estado</th><th></th></tr></thead>

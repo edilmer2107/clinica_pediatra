@@ -4,7 +4,7 @@
 
 @section('content')
 <div class="card max-w-4xl">
-    <div class="card-header"><h2 class="card-title">Notificación de Evento Supuestamente Atribuido a la Vacunación o Inmunización</h2><button onclick="window.print()" class="btn-secondary btn-sm no-print">Imprimir / Guardar PDF</button></div>
+    <div class="card-header"><h2 class="card-title">Notificación de Evento Supuestamente Atribuido a la Vacunación o Inmunización</h2><button data-imprimir class="btn-secondary btn-sm no-print">Imprimir / Guardar PDF</button></div>
     <div class="card-body grid gap-6 text-sm md:grid-cols-2">
         <div><h3 class="mb-2 font-semibold text-brand-700">Datos del paciente</h3>
             <p>{{ $esavi->patient->nombre_completo }} · {{ $esavi->patient->historia_clinica }}</p>

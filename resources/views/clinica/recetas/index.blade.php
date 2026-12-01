@@ -4,8 +4,8 @@
 
 @section('content')
 <div class="card">
-    <div class="card-header"><form method="GET" class="flex gap-2"><input type="search" name="buscar" value="{{ request('buscar') }}" placeholder="Código o apellido" class="form-input w-60">
-        <select name="estado" class="form-input w-40"><option value="">Todos</option>@foreach (['emitida', 'parcial', 'dispensada', 'anulada'] as $e)<option value="{{ $e }}" @selected(request('estado') === $e)>{{ ucfirst($e) }}</option>@endforeach</select><button class="btn-secondary">Filtrar</button></form></div>
+    <div class="card-header"><form method="GET" class="flex gap-2"><input aria-label="Código o apellido" type="search" name="buscar" value="{{ request('buscar') }}" placeholder="Código o apellido" class="form-input w-60">
+        <label for="f_estado" class="sr-only">Filtrar por estado</label><select id="f_estado" name="estado" class="form-input w-40"><option value="">Todos</option>@foreach (['emitida', 'parcial', 'dispensada', 'anulada'] as $e)<option value="{{ $e }}" @selected(request('estado') === $e)>{{ ucfirst($e) }}</option>@endforeach</select><button class="btn-secondary">Filtrar</button></form></div>
     <table class="table">
         <thead><tr><th>Código</th><th>Fecha</th><th>Paciente</th><th>Médico</th><th>Medicamentos</th><th>Estado</th><th></th></tr></thead>
         <tbody>

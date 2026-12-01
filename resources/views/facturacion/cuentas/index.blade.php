@@ -4,8 +4,8 @@
 
 @section('content')
 <div class="card">
-    <div class="card-header"><form method="GET" class="flex gap-2"><input type="search" name="buscar" value="{{ request('buscar') }}" placeholder="Apellido o HC" class="form-input w-60">
-        <select name="estado" class="form-input w-40"><option value="abierta" @selected(request('estado', 'abierta') === 'abierta')>Abiertas</option><option value="facturada" @selected(request('estado') === 'facturada')>Facturadas</option></select><button class="btn-secondary">Filtrar</button></form></div>
+    <div class="card-header"><form method="GET" class="flex gap-2"><input aria-label="Apellido o HC" type="search" name="buscar" value="{{ request('buscar') }}" placeholder="Apellido o HC" class="form-input w-60">
+        <select aria-label="Filtrar por estado" name="estado" class="form-input w-40"><option value="abierta" @selected(request('estado', 'abierta') === 'abierta')>Abiertas</option><option value="facturada" @selected(request('estado') === 'facturada')>Facturadas</option></select><button class="btn-secondary">Filtrar</button></form></div>
     <table class="table">
         <thead><tr><th>Paciente</th><th>Abierta desde</th><th>Cargos sin facturar</th><th>Monto pendiente</th><th>Estado</th><th></th></tr></thead>
         <tbody>

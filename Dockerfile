@@ -23,6 +23,7 @@ ENV APACHE_DOCUMENT_ROOT=/var/www/html/public
 RUN sed -ri 's!/var/www/html!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/sites-available/*.conf /etc/apache2/apache2.conf \
     && sed -ri 's/AllowOverride None/AllowOverride All/g' /etc/apache2/apache2.conf \
     && echo 'ServerTokens Prod\nServerSignature Off' > /etc/apache2/conf-enabled/seguridad.conf \
+    && echo 'Header always set X-Content-Type-Options "nosniff"' >> /etc/apache2/conf-enabled/seguridad.conf \
     && echo 'expose_php = Off' > /usr/local/etc/php/conf.d/seguridad.ini \
     && echo 'upload_max_filesize = 6M\npost_max_size = 8M' > /usr/local/etc/php/conf.d/subidas.ini
 

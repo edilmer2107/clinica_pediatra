@@ -11,7 +11,7 @@
 </div>
 
 <div class="card mb-6">
-    <div class="card-header"><h2 class="card-title">Pacientes y tutores que recibieron el lote ({{ $receptores->count() }})</h2><button onclick="window.print()" class="btn-secondary btn-sm no-print">Imprimir</button></div>
+    <div class="card-header"><h2 class="card-title">Pacientes y tutores que recibieron el lote ({{ $receptores->count() }})</h2><button data-imprimir class="btn-secondary btn-sm no-print">Imprimir</button></div>
     <div class="overflow-x-auto">
         <table class="table">
             <thead><tr><th>Fecha</th><th>Origen</th><th>Paciente</th><th>Cant.</th><th>Tutores (contacto)</th></tr></thead>
@@ -33,7 +33,7 @@
 </div>
 
 @if ($lote->estado !== 'retirado')
-<form method="POST" action="{{ route('retiros.store', $lote) }}" class="card no-print max-w-3xl" onsubmit="return confirm('¿Confirma el retiro del lote? El stock restante saldrá del inventario.')">
+<form method="POST" action="{{ route('retiros.store', $lote) }}" class="card no-print max-w-3xl" data-confirmar="¿Confirma el retiro del lote? El stock restante saldrá del inventario.">
     @csrf
     <div class="card-header"><h2 class="card-title">Registrar retiro del mercado</h2></div>
     <div class="card-body grid gap-4 md:grid-cols-2">

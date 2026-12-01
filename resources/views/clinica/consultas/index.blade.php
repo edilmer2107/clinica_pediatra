@@ -5,7 +5,7 @@
 @section('content')
 <div class="card">
     <div class="card-header">
-        <form method="GET" class="flex gap-2"><input type="search" name="buscar" value="{{ request('buscar') }}" placeholder="Paciente o HC" class="form-input w-64">
+        <form method="GET" class="flex gap-2"><input aria-label="Paciente o HC" type="search" name="buscar" value="{{ request('buscar') }}" placeholder="Paciente o HC" class="form-input w-64">
             @role('medico')<label class="flex items-center gap-1 text-sm"><input type="checkbox" name="todas" value="1" @checked(request('todas'))> Todas</label>@endrole
             <button class="btn-secondary">Buscar</button></form>
         <span class="text-xs text-slate-500">Para una nueva consulta, ábrala desde la agenda o la ficha del paciente.</span>

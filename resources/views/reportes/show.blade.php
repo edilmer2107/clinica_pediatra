@@ -22,7 +22,7 @@
         @endforeach
         <button class="btn-primary">Aplicar filtros</button>
         <div class="ml-auto flex gap-2">
-            <button type="button" onclick="window.print()" class="btn-secondary">Imprimir</button>
+            <button type="button" data-imprimir class="btn-secondary">Imprimir</button>
             <a href="{{ request()->fullUrlWithQuery(['formato' => 'pdf']) }}" class="btn-secondary">PDF</a>
             <a href="{{ request()->fullUrlWithQuery(['formato' => 'excel']) }}" class="btn-secondary">Excel</a>
         </div>
@@ -46,7 +46,7 @@
     @if ($grafico)
         <div class="border-b border-slate-200 p-4"><canvas id="graficoReporte" height="90"></canvas></div>
         @push('scripts')
-        <script>
+        <script nonce="{{ \Illuminate\Support\Facades\Vite::cspNonce() }}">
             document.addEventListener('DOMContentLoaded', () => {
                 const g = @json($grafico);
                 const colores = ['#0c5899', '#029a98', '#f59e0b', '#e4572e', '#8b5cf6', '#64748b'];

@@ -6,7 +6,7 @@
 <div class="card">
     <div class="card-header">
         <form method="GET" class="flex gap-2">
-            <select name="tipo" class="form-input w-48"><option value="">Todos</option><option value="prescripcion" @selected(request('tipo') === 'prescripcion')>Prescripción</option><option value="dispensacion" @selected(request('tipo') === 'dispensacion')>Dispensación</option></select>
+            <select aria-label="Filtrar por tipo" name="tipo" class="form-input w-48"><option value="">Todos</option><option value="prescripcion" @selected(request('tipo') === 'prescripcion')>Prescripción</option><option value="dispensacion" @selected(request('tipo') === 'dispensacion')>Dispensación</option></select>
             <button class="btn-secondary">Filtrar</button>
         </form>
         <a href="{{ route('errores.create') }}" class="btn-primary">Registrar error</a>

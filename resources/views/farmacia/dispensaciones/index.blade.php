@@ -6,7 +6,7 @@
 <div class="card mb-6">
     <div class="card-header">
         <h2 class="card-title">Recetas pendientes de dispensar</h2>
-        <form method="GET" class="flex gap-2"><input type="search" name="buscar" value="{{ $buscar }}" placeholder="Código de receta, paciente o HC" class="form-input w-72"><button class="btn-secondary">Buscar</button></form>
+        <form method="GET" class="flex gap-2"><input aria-label="Código de receta, paciente o HC" type="search" name="buscar" value="{{ $buscar }}" placeholder="Código de receta, paciente o HC" class="form-input w-72"><button class="btn-secondary">Buscar</button></form>
     </div>
     <div class="overflow-x-auto">
         <table class="table">

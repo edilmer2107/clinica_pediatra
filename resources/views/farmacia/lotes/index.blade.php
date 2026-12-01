@@ -6,11 +6,11 @@
 <div class="card">
     <div class="card-header flex-wrap">
         <form method="GET" class="flex flex-wrap gap-2">
-            <select name="medication_id" class="form-input w-64">
+            <label for="f_medication_id" class="sr-only">Medicamento</label><select id="f_medication_id" name="medication_id" class="form-input w-64">
                 <option value="">Todos los medicamentos</option>
                 @foreach ($medicamentos as $m)<option value="{{ $m->id }}" @selected($medicamentoId == $m->id)>{{ $m->nombre }} {{ $m->concentracion }}</option>@endforeach
             </select>
-            <select name="filtro" class="form-input w-48">
+            <label for="f_filtro" class="sr-only">Filtrar lotes</label><select id="f_filtro" name="filtro" class="form-input w-48">
                 @foreach (['todos' => 'Todos', 'por_vencer' => 'Por vencer (≤ '.config('clinica.dias_alerta_vencimiento').' d)', 'vencidos' => 'Vencidos con stock'] + \App\Models\Lot::ESTADOS as $k => $v)
                     <option value="{{ $k }}" @selected($filtro === $k)>{{ $v }}</option>
                 @endforeach

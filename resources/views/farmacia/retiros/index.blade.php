@@ -6,7 +6,7 @@
 <div class="card mb-6">
     <div class="card-header"><h2 class="card-title">Buscar lote afectado por alerta sanitaria</h2></div>
     <div class="card-body">
-        <form method="GET" class="flex gap-2"><input name="lote" value="{{ $buscar }}" placeholder="Número de lote" class="form-input w-72" required><button class="btn-primary">Buscar</button></form>
+        <form method="GET" class="flex gap-2"><input aria-label="Número de lote" name="lote" value="{{ $buscar }}" placeholder="Número de lote" class="form-input w-72" required><button class="btn-primary">Buscar</button></form>
         @if ($buscar !== '')
             <table class="table mt-4">
                 <thead><tr><th>Lote</th><th>Medicamento</th><th>Vencimiento</th><th>Stock</th><th>Estado</th><th></th></tr></thead>

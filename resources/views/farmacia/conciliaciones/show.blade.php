@@ -6,7 +6,7 @@
 <div class="mb-4 grid gap-4 md:grid-cols-4">
     <div class="stat"><div class="stat-label">Stock teórico</div><div class="stat-value">{{ $conteo->stock_teorico_total }}</div></div>
     <div class="stat"><div class="stat-label">Stock físico contado</div><div class="stat-value">{{ $conteo->stock_fisico_total }}</div></div>
-    <div class="stat"><div class="stat-label">Consistencia (meta ≥ {{ $meta }} %)</div><div class="stat-value {{ ! is_null($conteo->consistencia) && $conteo->consistencia < $meta ? 'text-red-600' : 'text-emerald-600' }}">{{ is_null($conteo->consistencia) ? '—' : number_format($conteo->consistencia, 2).' %' }}</div></div>
+    <div class="stat"><div class="stat-label">Consistencia (meta &gt; {{ $meta }} %)</div><div class="stat-value {{ ! is_null($conteo->consistencia) && ! \App\Services\Farmacia\ConciliacionService::cumpleMeta($conteo->consistencia) ? 'text-red-600' : 'text-emerald-600' }}">{{ is_null($conteo->consistencia) ? '—' : number_format($conteo->consistencia, 2).' %' }}</div></div>
     <div class="stat"><div class="stat-label">Estado</div><div class="stat-value text-lg">{{ ucfirst($conteo->estado) }}</div></div>
 </div>
 
@@ -24,7 +24,7 @@
                     <td>{{ $item->stock_teorico }}</td>
                     <td>
                         @if ($conteo->estado === 'cerrado'){{ $item->stock_fisico }}
-                        @else<input type="number" min="0" name="fisico[{{ $item->id }}]" value="{{ old('fisico.'.$item->id, $item->stock_fisico) }}" class="form-input w-24">@endif
+                        @else<input aria-label="Stock físico contado" type="number" min="0" name="fisico[{{ $item->id }}]" value="{{ old('fisico.'.$item->id, $item->stock_fisico) }}" class="form-input w-24">@endif
                     </td>
                     <td>@if (! is_null($item->diferencia))<span class="{{ $item->diferencia === 0 ? 'badge-green' : 'badge-red' }}">{{ $item->diferencia > 0 ? '+' : '' }}{{ $item->diferencia }}</span>@endif</td>
                 </tr>

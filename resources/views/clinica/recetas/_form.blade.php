@@ -36,7 +36,7 @@
         <template x-if="resultado && resultado.interacciones.length">
             <div class="alert-error"><strong>Interacciones medicamentosas:</strong>
                 <template x-for="x in resultado.interacciones"><div x-text="`${x.a} + ${x.b} (${x.severidad.toUpperCase()}): ${x.descripcion}`"></div></template>
-                <textarea name="justificacion_interaccion" rows="2" class="form-input mt-2" placeholder="Justificación clínica (obligatoria para interacciones graves)"></textarea>
+                <textarea aria-label="Justificación clínica (obligatoria para interacciones graves)" name="justificacion_interaccion" rows="2" class="form-input mt-2" placeholder="Justificación clínica (obligatoria para interacciones graves)"></textarea>
             </div>
         </template>
         <div class="alert-error" x-show="error" x-text="error"></div>
@@ -45,7 +45,7 @@
     </form>
 </div>
 @push('scripts')
-<script>
+<script nonce="{{ \Illuminate\Support\Facades\Vite::cspNonce() }}">
 function receta() {
     return {
         peso: '{{ $ultima?->peso_kg }}', talla: '{{ $ultima?->talla_cm }}', items: [], resultado: null, error: '',

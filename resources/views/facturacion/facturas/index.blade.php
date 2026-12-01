@@ -4,8 +4,8 @@
 
 @section('content')
 <div class="card">
-    <div class="card-header"><form method="GET" class="flex gap-2"><input type="search" name="buscar" value="{{ request('buscar') }}" placeholder="Número o apellido" class="form-input w-60">
-        <select name="estado" class="form-input w-40"><option value="">Todos</option>@foreach (['pendiente', 'parcial', 'pagada', 'anulada'] as $e)<option value="{{ $e }}" @selected(request('estado') === $e)>{{ ucfirst($e) }}</option>@endforeach</select><button class="btn-secondary">Filtrar</button></form>
+    <div class="card-header"><form method="GET" class="flex gap-2"><input aria-label="Número o apellido" type="search" name="buscar" value="{{ request('buscar') }}" placeholder="Número o apellido" class="form-input w-60">
+        <label for="f_estado" class="sr-only">Filtrar por estado</label><select id="f_estado" name="estado" class="form-input w-40"><option value="">Todos</option>@foreach (['pendiente', 'parcial', 'pagada', 'anulada'] as $e)<option value="{{ $e }}" @selected(request('estado') === $e)>{{ ucfirst($e) }}</option>@endforeach</select><button class="btn-secondary">Filtrar</button></form>
         <a href="{{ route('cuentas.index') }}" class="btn-primary">Facturar cuentas abiertas</a></div>
     <table class="table">
         <thead><tr><th>Número</th><th>Emisión</th><th>Paciente</th><th>Servicios</th><th>Medicamentos</th><th>Total</th><th>Saldo</th><th>Estado</th><th></th></tr></thead>

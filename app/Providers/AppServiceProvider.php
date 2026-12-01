@@ -20,6 +20,12 @@ class AppServiceProvider extends ServiceProvider
     {
         Paginator::useTailwind();
 
+        // DEF-011 (v1.1.0): un identificador no numérico en la URL (p. ej. /recetas/crear)
+        // provocaba un error 500 de PostgreSQL; ahora la ruta no coincide y responde 404.
+        foreach (['cita', 'conciliacion', 'consentimiento', 'consulta', 'cuenta', 'dispensacion', 'dosis', 'error', 'esavi', 'factura', 'inmunizacion', 'item', 'lote', 'medicamento', 'orden', 'paciente', 'receta', 'tutor', 'usuario'] as $parametro) {
+            \Illuminate\Support\Facades\Route::pattern($parametro, '[0-9]+');
+        }
+
         // Transporte de correo Brevo (API HTTPS)
         Mail::extend('brevo', fn () => (new BrevoTransportFactory())->create(
             new Dsn('brevo+api', 'default', (string) config('services.brevo.key'))
