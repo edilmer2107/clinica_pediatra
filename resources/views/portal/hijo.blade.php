@@ -5,6 +5,16 @@
 <div class="mb-4 flex items-center justify-between"><div><a href="{{ route('portal.index') }}" class="text-sm text-brand-700 hover:underline">← Mis hijos</a><h1 class="text-xl font-bold">{{ $paciente->nombre_completo }}</h1><p class="text-sm text-slate-500">{{ $paciente->edad_texto }} · {{ $paciente->historia_clinica }}</p></div></div>
 
 <div class="grid gap-4 lg:grid-cols-2">
+    <div class="card lg:col-span-2"><div class="card-header"><h2 class="card-title">Próximas citas</h2></div>
+        <ul class="divide-y divide-slate-100 text-sm">@forelse ($paciente->appointments as $cita)
+            <li class="flex flex-wrap items-center justify-between gap-3 px-5 py-3">
+                <div><strong>{{ $cita->fecha_hora->format('d/m/Y H:i') }}</strong> · {{ $cita->doctor->name }}
+                    <div class="text-xs text-slate-500">{{ \App\Models\Appointment::SERVICIOS[$cita->servicio] ?? $cita->servicio }} · @if ($cita->modalidad === 'telemedicina')<span class="badge-blue">Telemedicina</span>@else<span class="badge-gray">Presencial</span>@endif</div></div>
+                @if ($cita->modalidad === 'telemedicina' && $cita->enlace_telemedicina)
+                    <a href="{{ $cita->enlace_telemedicina }}" target="_blank" rel="noopener noreferrer" class="btn-primary btn-sm">Unirse a la videollamada</a>
+                @endif
+            </li>
+        @empty<li class="px-5 py-4 text-slate-500">Sin citas programadas.</li>@endforelse</ul></div>
     @if ($enRangoOms)
         @foreach ($graficos as $clave => $g)
             <div class="card"><div class="card-header"><h2 class="card-title">{{ $g['titulo'] }}</h2></div><div class="card-body"><canvas id="pg_{{ $clave }}"></canvas></div></div>

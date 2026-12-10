@@ -17,6 +17,7 @@ class NotificacionTutor extends Mailable
         public string $mensaje,
         public ?string $urlSeguimiento = null,
         public ?string $urlAccion = null,
+        public ?string $urlVideollamada = null,
     ) {}
 
     public function envelope(): Envelope

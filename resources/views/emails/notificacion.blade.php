@@ -7,6 +7,10 @@
             <td><div style="font-size:18px; font-weight:bold; color:#072f52;">Clínica Pediátrica</div><div style="font-size:12px; color:#027c7a;">con Farmacia Integrada</div></td>
         </tr></table>
         <p style="white-space:pre-line;">{{ $mensaje }}</p>
+        @if ($urlVideollamada)
+            <p><a href="{{ $urlVideollamada }}" style="display:inline-block; background:#029a98; color:#fff; padding:12px 18px; border-radius:8px; text-decoration:none; font-weight:bold;">Unirse a la videollamada</a></p>
+            <p style="font-size:12px; color:#64748b;">Si el botón no funciona, copie este enlace en su navegador: {{ $urlVideollamada }}</p>
+        @endif
         @if ($urlAccion)
             <p><a href="{{ $urlAccion }}" style="display:inline-block; background:#0c5899; color:#fff; padding:10px 16px; border-radius:8px; text-decoration:none;">Ver en el portal de tutores</a></p>
         @endif

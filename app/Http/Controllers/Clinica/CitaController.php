@@ -62,7 +62,7 @@ class CitaController extends Controller
 
         $mensaje = 'Cita agendada para el '.$cita->fecha_hora->format('d/m/Y H:i').'.';
         if ($request->boolean('notificar')) {
-            $mensaje .= ' Notificaciones enviadas: '.$notificaciones->recordatorioCita($cita).'.';
+            $mensaje .= ' Notificaciones enviadas: '.$notificaciones->recordatorioCita($cita, true).'.';
         }
 
         return redirect()->route('citas.index', ['fecha' => $cita->fecha_hora->toDateString(), 'doctor_id' => $cita->doctor_id])->with('success', $mensaje);

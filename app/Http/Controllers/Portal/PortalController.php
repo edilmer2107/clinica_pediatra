@@ -26,7 +26,7 @@ class PortalController extends Controller
     public function index(Request $request, VacunacionService $vacunas): View
     {
         $tutor = $this->tutor($request);
-        $hijos = $tutor->patients()->with(['appointments' => fn ($q) => $q->whereIn('estado', ['programada', 'confirmada'])->where('fecha_hora', '>=', now())->orderBy('fecha_hora')])->get();
+        $hijos = $tutor->patients()->with(['appointments' => fn ($q) => $q->whereIn('estado', ['programada', 'confirmada'])->where('fecha_hora', '>=', now()->subHours(2))->orderBy('fecha_hora')])->get();
 
         $resumen = $hijos->mapWithKeys(fn (Patient $p) => [$p->id => [
             'calendario' => $vacunas->calendario($p),
@@ -42,7 +42,8 @@ class PortalController extends Controller
         $tutor = $this->tutor($request);
         $this->autorizar($tutor, $paciente);
 
-        $paciente->load(['measurements', 'consultations' => fn ($q) => $q->with(['doctor', 'diagnoses.cie10'])->latest('fecha'),
+        $paciente->load(['appointments' => fn ($q) => $q->with('doctor')->whereIn('estado', ['programada', 'confirmada'])->where('fecha_hora', '>=', now()->subHours(2))->orderBy('fecha_hora'),
+            'measurements', 'consultations' => fn ($q) => $q->with(['doctor', 'diagnoses.cie10'])->latest('fecha'),
             'prescriptions' => fn ($q) => $q->with('items.medication', 'doctor')->where('estado', '!=', 'anulada')->latest(),
             'labOrders' => fn ($q) => $q->with('items.labTest')->latest()]);
 

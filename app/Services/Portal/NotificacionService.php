@@ -21,16 +21,30 @@ class NotificacionService
 {
     public function __construct(private readonly SmsGateway $sms) {}
 
-    public function recordatorioCita(Appointment $cita): int
+    /**
+     * Aviso de cita al tutor. Con $confirmacion = true se envía al agendar ("Cita agendada");
+     * si no, es el recordatorio previo. En telemedicina incluye el enlace de la videollamada.
+     */
+    public function recordatorioCita(Appointment $cita, bool $confirmacion = false): int
     {
         $cita->loadMissing(['patient.tutors', 'doctor']);
-        $modalidad = $cita->modalidad === 'telemedicina'
-            ? "por telemedicina. Enlace: {$cita->enlace_telemedicina}"
+        $esTele = $cita->modalidad === 'telemedicina' && $cita->enlace_telemedicina;
+        $modalidad = $esTele
+            ? "por telemedicina (videollamada). Ingrese aquí a la hora de la cita: {$cita->enlace_telemedicina}"
             : 'presencial en la clínica';
-        $texto = "Recordatorio: {$cita->patient->nombres} tiene cita el {$cita->fecha_hora->format('d/m/Y')} a las {$cita->fecha_hora->format('H:i')} con {$cita->doctor->name}, {$modalidad}. Puede cancelar o reprogramar hasta 24 h antes.";
+        $inicio = $confirmacion ? "Cita agendada: {$cita->patient->nombres} tiene cita" : "Recordatorio: {$cita->patient->nombres} tiene cita";
+        $texto = "{$inicio} el {$cita->fecha_hora->format('d/m/Y')} a las {$cita->fecha_hora->format('H:i')} con {$cita->doctor->name}, {$modalidad}. Puede cancelar o reprogramar hasta 24 h antes.";
 
-        $enviadas = $this->notificarTutores($cita->patient, 'recordatorio_cita', 'Recordatorio de cita', $texto, $cita);
-        $cita->update(['recordatorio_enviado_at' => now()]);
+        $enviadas = $this->notificarTutores(
+            $cita->patient,
+            'recordatorio_cita',
+            $confirmacion ? 'Cita agendada' : 'Recordatorio de cita',
+            $texto, $cita,
+            $esTele ? $cita->enlace_telemedicina : null,
+        );
+        if (! $confirmacion) {
+            $cita->update(['recordatorio_enviado_at' => now()]);
+        }
 
         return $enviadas;
     }
@@ -60,7 +74,7 @@ class NotificacionService
     }
 
     /** Envía por correo y SMS a los tutores con consentimiento de notificaciones. */
-    public function notificarTutores(Patient $paciente, string $tipo, string $asunto, string $texto, ?Model $referencia = null): int
+    public function notificarTutores(Patient $paciente, string $tipo, string $asunto, string $texto, ?Model $referencia = null, ?string $urlVideollamada = null): int
     {
         $paciente->loadMissing('tutors');
         $enviadas = 0;
@@ -70,7 +84,7 @@ class NotificacionService
                 continue;
             }
             if ($tutor->email) {
-                $enviadas += $this->enviarCorreo($tutor, $paciente, $tipo, $asunto, $texto, $referencia) ? 1 : 0;
+                $enviadas += $this->enviarCorreo($tutor, $paciente, $tipo, $asunto, $texto, $referencia, $urlVideollamada) ? 1 : 0;
             }
             if ($tutor->telefono) {
                 $enviadas += $this->enviarSms($tutor, $paciente, $tipo, $texto, $referencia) ? 1 : 0;
@@ -80,7 +94,7 @@ class NotificacionService
         return $enviadas;
     }
 
-    public function enviarCorreo(Tutor $tutor, ?Patient $paciente, string $tipo, string $asunto, string $texto, ?Model $referencia = null): bool
+    public function enviarCorreo(Tutor $tutor, ?Patient $paciente, string $tipo, string $asunto, string $texto, ?Model $referencia = null, ?string $urlVideollamada = null): bool
     {
         $log = $this->crearLog('email', $tipo, $tutor, $paciente, $tutor->email, $asunto, $texto, $referencia);
 
@@ -89,6 +103,7 @@ class NotificacionService
                 $asunto, $texto,
                 route('notificaciones.pixel', $log->token_seguimiento),
                 route('notificaciones.abrir', $log->token_seguimiento),
+                $urlVideollamada,
             ));
             $log->update(['estado' => 'enviado', 'proveedor' => config('mail.default'), 'enviado_at' => now()]);
 
