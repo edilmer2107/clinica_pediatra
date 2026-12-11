@@ -1,0 +1,46 @@
+{
+  "CP01": {
+    "flash": "",
+    "fila": "11/12/2026\t1a 3m\t7.2 kg\tZ -2.51\nP0.6\t70 cm\tZ -2.89\nP0.2\t43 cm\tZ -2.00\nP2.3\t14.69\tZ -0.97\t\nBajo peso (Z = -2.51)\nTalla baja (Z = -2.89)\nCaída de 2 líneas de percentil en talla (Z -0.86 → -2.89)\nCaída de 3 líneas de percentil en perímetro cefálico (Z 0.12 → -2)",
+    "db": "2026-12-11|7.20|70.0|43.0|-2.51|0.6|-2.89|-2.00|[{\"tipo\":\"rango\",\"indicador\":\"z_peso_edad\",\"z\":-2.51,\"mensaje\":\"Bajo peso (Z = -2.51)\"},{\"tipo\":\"rango\",\"indicador\":\"z_talla_edad\",\"z\":-2.89,\"mensaje\":\"Talla baja (Z = -2.89)\"},{\"tipo\":\"cruce\",\"indicador\":\"z_talla_edad\",\"z\":-2.89,\"mensaje\":\"Ca\\u00edda de 2 l\\u00edneas de percentil en talla (Z -0.86 \\u2192 -2.89)\"},{\"tipo\":\"cruce\",\"indicador\":\"z_pc_edad\",\"z\":-2,\"mensaje\":\"Ca\\u00edda de 3 l\\u00edneas de percentil en per\\u00edmetro cef\\u00e1lico (Z 0.12 \\u2192 -2)\"}]"
+  },
+  "CP02": {
+    "consulta": "http://127.0.0.1:8010/consultas/48",
+    "alerta": "Dosis diaria: 1303.5 mg · por toma: 434.5 mg (8.69 mL) · 3 tomas/día · dispensar 4 unidad(es)\n⚠ Dosis de 150 mg/kg/día EXCEDE el máximo pediátrico de 90 mg/kg/día.",
+    "bloqueo": "Amoxicilina: Dosis de 150 mg/kg/día EXCEDE el máximo pediátrico de 90 mg/kg/día. Debe justificar la dosis para continuar.",
+    "recetasTrasBloqueo": "0",
+    "calcCorrecto": "Dosis diaria: 695.2 mg · por toma: 231.733 mg (4.63 mL) · 3 tomas/día · dispensar 2 unidad(es)",
+    "emitida": "Receta RX-000031 emitida.",
+    "db": "31|RX-000031|emitida|80.000|f"
+  },
+  "CP03": {
+    "receta": "31",
+    "opciones": [
+      "L26-011 · vence 11/11/2027 · stock 35 · Estante A-2 (FEFO)"
+    ],
+    "forzado": "El lote L24-VENC01 está vencido (26/11/2026).",
+    "stockVencido": "8",
+    "ok": "Dispensación DS-000028 registrada.",
+    "db": "L26-011|2"
+  },
+  "CP04": {
+    "farm_ficha": 403,
+    "farm_put": 403,
+    "med_lote": 403,
+    "med_ficha": 200,
+    "fact_consulta": 403,
+    "fact_cuentas": 200
+  },
+  "CP05": {
+    "T0": 1862,
+    "ajuste": 38,
+    "T": 1900,
+    "diferencia": -19,
+    "lotes": 49,
+    "itemAjustado": "Salbutamol 2 mg/5 mL\tL26-091\tEstante C-1\t80\t\n\t",
+    "flash": "Conciliación cerrada con 99% de consistencia.",
+    "stats": "Stock teórico\n1900\nStock físico contado\n1881\nConsistencia (meta ≥ 99 %)\n99.00 %\nEstado\nCerrado",
+    "colorClase": "stat-value text-emerald-600",
+    "badge": "badge-green"
+  }
+}

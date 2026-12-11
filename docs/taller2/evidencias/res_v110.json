@@ -1,0 +1,14 @@
+{
+  "CP05": {
+    "T0": 1864,
+    "ajuste": 36,
+    "T": 1900,
+    "diferencia": -19,
+    "lotes": 49,
+    "itemAjustado": "Salbutamol 2 mg/5 mL\tL26-091\tEstante C-1\t80\t\n\t",
+    "flash": "Conciliación cerrada con 99% de consistencia.",
+    "stats": "Stock teórico\n1900\nStock físico contado\n1881\nConsistencia (meta > 99 %)\n99.00 %\nEstado\nCerrado",
+    "colorClase": "stat-value text-red-600",
+    "badge": "badge-red"
+  }
+}
