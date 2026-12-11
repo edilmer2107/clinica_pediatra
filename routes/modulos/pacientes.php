@@ -29,6 +29,12 @@ Route::middleware('permission:pacientes.ver')->group(function () {
     Route::patch('consentimientos/{consentimiento}/revocar', [TutorController::class, 'revocarConsentimiento'])->name('consentimientos.revocar');
 });
 
+// Eliminación definitiva: solo el superadministrador
+Route::middleware('role:superadmin')->group(function () {
+    Route::delete('pacientes/{paciente}', [PacienteController::class, 'destroy'])->name('pacientes.destroy');
+    Route::delete('tutores/{tutor}', [TutorController::class, 'destroy'])->name('tutores.destroy');
+});
+
 Route::middleware('permission:ficha.editar')->group(function () {
     Route::get('pacientes/{paciente}/ficha', [FichaClinicaController::class, 'edit'])->name('pacientes.ficha.edit');
     Route::put('pacientes/{paciente}/ficha', [FichaClinicaController::class, 'update'])->name('pacientes.ficha.update');

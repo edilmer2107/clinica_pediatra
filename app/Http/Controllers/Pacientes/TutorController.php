@@ -8,6 +8,7 @@ use App\Models\Consent;
 use App\Models\Patient;
 use App\Models\Tutor;
 use App\Models\User;
+use App\Services\Admin\EliminacionService;
 use App\Services\AuditService;
 use App\Services\Pacientes\PacienteService;
 use Illuminate\Http\RedirectResponse;
@@ -52,6 +53,16 @@ class TutorController extends Controller
         $audit->registrar('editar_tutor', 'pacientes', "Edición del tutor DNI {$tutor->dni}.", $tutor, $antes, $tutor->getChanges());
 
         return redirect()->route('tutores.show', $tutor)->with('success', 'Datos del tutor actualizados.');
+    }
+
+    /** Eliminación definitiva del tutor y de su cuenta del portal (solo superadministrador). */
+    public function destroy(Request $request, Tutor $tutor, EliminacionService $servicio): RedirectResponse
+    {
+        abort_unless($request->user()->esSuperadmin(), 403);
+        $nombre = $tutor->nombre_completo;
+        $servicio->eliminarTutor($tutor, $request->user());
+
+        return redirect()->route('tutores.index')->with('success', "Tutor {$nombre} eliminado.");
     }
 
     /** Vincula un tutor (nuevo o existente por DNI) a un paciente. */

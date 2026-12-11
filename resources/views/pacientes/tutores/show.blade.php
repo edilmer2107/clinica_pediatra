@@ -5,7 +5,10 @@
 @section('content')
 <div class="grid gap-4 lg:grid-cols-2">
     <div class="card">
-        <div class="card-header"><h2 class="card-title">Datos del tutor</h2>@can('pacientes.gestionar')<a href="{{ route('tutores.edit', $tutor) }}" class="btn-secondary btn-sm">Editar</a>@endcan</div>
+        <div class="card-header"><h2 class="card-title">Datos del tutor</h2><div class="flex gap-2">@can('pacientes.gestionar')<a href="{{ route('tutores.edit', $tutor) }}" class="btn-secondary btn-sm">Editar</a>@endcan
+            @if (auth()->user()->esSuperadmin())
+                <form method="POST" action="{{ route('tutores.destroy', $tutor) }}" data-confirmar="¿Eliminar definitivamente a este tutor y su cuenta del portal? Esta acción no se puede deshacer.">@csrf @method('DELETE')<button class="btn-danger btn-sm">Eliminar</button></form>
+            @endif</div></div>
         <dl class="card-body grid grid-cols-2 gap-2 text-sm">
             <dt class="text-slate-500">DNI</dt><dd>{{ $tutor->dni }}</dd>
             <dt class="text-slate-500">Celular</dt><dd>{{ $tutor->telefono }}</dd>

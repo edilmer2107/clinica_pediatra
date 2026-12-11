@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use Illuminate\Pagination\Paginator;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\URL;
 use Symfony\Component\Mailer\Bridge\Brevo\Transport\BrevoTransportFactory;
@@ -19,6 +20,9 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Paginator::useTailwind();
+
+        // El superadministrador supera cualquier verificación de permisos
+        Gate::before(fn ($user) => method_exists($user, 'esSuperadmin') && $user->esSuperadmin() ? true : null);
 
         // DEF-011 (v1.1.0): un identificador no numérico en la URL (p. ej. /recetas/crear)
         // provocaba un error 500 de PostgreSQL; ahora la ruta no coincide y responde 404.

@@ -13,7 +13,16 @@
         @foreach ($usuarios as $u)
             <tr><td>{{ $u->name }}</td><td>{{ $u->email }}</td><td>{{ $u->rolPrincipal() }}</td><td>{{ $u->colegiatura ?? '—' }}</td><td>{{ $u->ultimo_acceso_at?->format('d/m/Y H:i') ?? '—' }}</td>
                 <td><span class="{{ $u->activo ? 'badge-green' : 'badge-red' }}">{{ $u->activo ? 'Activo' : 'Inactivo' }}</span></td>
-                <td class="text-right">@unless ($u->esTutor())<a href="{{ route('usuarios.edit', $u) }}" class="btn-secondary btn-sm">Editar</a>@endunless</td></tr>
+                <td class="whitespace-nowrap text-right">
+                    @if ($u->esSuperadmin() && ! $u->is(auth()->user()))
+                        <span class="badge-blue">Protegido</span>
+                    @elseif (! $u->esTutor())
+                        <a href="{{ route('usuarios.edit', $u) }}" class="btn-secondary btn-sm">Editar</a>
+                    @endif
+                    @if (auth()->user()->esSuperadmin() && ! $u->esSuperadmin() && ! $u->is(auth()->user()))
+                        <form method="POST" action="{{ route('usuarios.destroy', $u) }}" class="inline" data-confirmar="¿Eliminar definitivamente a este usuario? Esta acción no se puede deshacer.">@csrf @method('DELETE')<button class="btn-danger btn-sm">Eliminar</button></form>
+                    @endif
+                </td></tr>
         @endforeach
         </tbody>
     </table>

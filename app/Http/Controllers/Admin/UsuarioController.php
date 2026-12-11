@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Services\Admin\EliminacionService;
 use App\Services\AuditService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -46,6 +47,7 @@ class UsuarioController extends Controller
     public function edit(User $usuario): View
     {
         abort_if($usuario->esTutor(), 404);
+        $this->protegerSuperadmin($usuario);
 
         return view('admin.usuarios.form', ['usuario' => $usuario, 'roles' => $this->rolesInternos()]);
     }
@@ -53,7 +55,20 @@ class UsuarioController extends Controller
     public function update(Request $request, User $usuario): RedirectResponse
     {
         abort_if($usuario->esTutor(), 404);
+        $this->protegerSuperadmin($usuario);
         $datos = $this->validar($request, $usuario);
+
+        if ($usuario->esSuperadmin()) {
+            // El superadministrador solo edita sus datos y contraseña: conserva su rol y sigue activo
+            if (empty($datos['password'])) {
+                unset($datos['password']);
+            }
+            $usuario->update(collect($datos)->except('rol')->all() + ['activo' => true]);
+            $this->audit->registrar('editar_usuario', 'administracion', "Edición de datos del superadministrador {$usuario->email}.", $usuario);
+
+            return redirect()->route('usuarios.index')->with('success', 'Datos actualizados.');
+        }
+
         if ($usuario->is($request->user()) && ($datos['rol'] !== 'administrador' || ! $datos['activo'])) {
             return back()->with('error', 'No puede quitarse el rol de administrador ni desactivar su propia cuenta.');
         }
@@ -69,6 +84,22 @@ class UsuarioController extends Controller
         return redirect()->route('usuarios.index')->with('success', 'Usuario actualizado.');
     }
 
+    /** Eliminación definitiva (solo superadministrador). */
+    public function destroy(Request $request, User $usuario, EliminacionService $servicio): RedirectResponse
+    {
+        abort_unless($request->user()->esSuperadmin(), 403);
+        $nombre = $usuario->name;
+        $servicio->eliminarUsuario($usuario, $request->user());
+
+        return redirect()->route('usuarios.index')->with('success', "Usuario {$nombre} eliminado.");
+    }
+
+    /** Nadie, salvo el propio superadministrador, puede modificar su cuenta. */
+    private function protegerSuperadmin(User $usuario): void
+    {
+        abort_if($usuario->esSuperadmin() && ! $usuario->is(request()->user()), 403, 'La cuenta del superadministrador está protegida.');
+    }
+
     private function validar(Request $request, ?User $usuario = null): array
     {
         $datos = $request->validate([
@@ -78,7 +109,7 @@ class UsuarioController extends Controller
             'telefono' => ['nullable', 'regex:/^9\d{8}$/'],
             'especialidad' => ['nullable', 'string', 'max:60'],
             'colegiatura' => ['nullable', 'string', 'max:20'],
-            'rol' => ['required', Rule::in(array_keys($this->rolesInternos()))],
+            'rol' => [$usuario?->esSuperadmin() ? 'nullable' : 'required', Rule::in(array_keys($this->rolesInternos()))],
             'password' => [$usuario ? 'nullable' : 'required', 'confirmed', Password::min(8)->letters()->mixedCase()->numbers()],
         ]);
         $datos['email'] = Str::lower($datos['email']);
@@ -89,6 +120,6 @@ class UsuarioController extends Controller
 
     private function rolesInternos(): array
     {
-        return collect(User::ROLES)->except('tutor')->only(Role::pluck('name')->all())->all();
+        return collect(User::ROLES)->except(['tutor', 'superadmin'])->only(Role::pluck('name')->all())->all();
     }
 }

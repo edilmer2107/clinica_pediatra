@@ -26,6 +26,7 @@ Route::middleware('permission:usuarios.gestionar')->group(function () {
     Route::get('usuarios/{usuario}/editar', [UsuarioController::class, 'edit'])->name('usuarios.edit');
     Route::put('usuarios/{usuario}', [UsuarioController::class, 'update'])->name('usuarios.update');
 });
+Route::delete('usuarios/{usuario}', [UsuarioController::class, 'destroy'])->middleware('role:superadmin')->name('usuarios.destroy');
 
 Route::middleware('permission:auditoria.ver')->group(function () {
     Route::get('auditoria', [AuditoriaController::class, 'index'])->name('auditoria.index');

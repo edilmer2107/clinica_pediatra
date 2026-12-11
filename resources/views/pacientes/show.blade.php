@@ -16,6 +16,9 @@
             @can('pacientes.gestionar')<a href="{{ route('pacientes.edit', $paciente) }}" class="btn-secondary btn-sm">Editar datos</a>@endcan
             @if (Route::has('citas.create'))@can('citas.gestionar')<a href="{{ route('citas.create', ['patient_id' => $paciente->id]) }}" class="btn-secondary btn-sm">Agendar cita</a>@endcan @endif
             @if (Route::has('consultas.create'))@can('consultas.gestionar')<a href="{{ route('consultas.create', ['patient_id' => $paciente->id]) }}" class="btn-primary btn-sm">Nueva consulta</a>@endcan @endif
+            @if (auth()->user()->esSuperadmin())
+                <form method="POST" action="{{ route('pacientes.destroy', $paciente) }}" data-confirmar="¿Eliminar definitivamente a este paciente y TODO su historial (citas, consultas, recetas, vacunas, comprobantes)? Esta acción no se puede deshacer.">@csrf @method('DELETE')<button class="btn-danger btn-sm">Eliminar paciente</button></form>
+            @endif
         </div>
     </div>
     <nav class="flex flex-wrap gap-1 border-t border-slate-200 px-3">

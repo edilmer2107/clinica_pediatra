@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\PacienteRequest;
 use App\Http\Requests\TutorRequest;
 use App\Models\Patient;
+use App\Services\Admin\EliminacionService;
 use App\Services\AuditService;
 use App\Services\Pacientes\DesarrolloService;
 use App\Services\Pacientes\PacienteService;
@@ -83,6 +84,16 @@ class PacienteController extends Controller
         $audit->registrar('editar_paciente', 'pacientes', "Edición de datos del paciente {$paciente->historia_clinica}.", $paciente, $antes, $paciente->getChanges());
 
         return redirect()->route('pacientes.show', $paciente)->with('success', 'Datos del paciente actualizados.');
+    }
+
+    /** Eliminación definitiva del paciente y todo su historial (solo superadministrador). */
+    public function destroy(Request $request, Patient $paciente, EliminacionService $servicio): RedirectResponse
+    {
+        abort_unless($request->user()->esSuperadmin(), 403);
+        $hc = $paciente->historia_clinica;
+        $servicio->eliminarPaciente($paciente);
+
+        return redirect()->route('pacientes.index')->with('success', "Paciente {$hc} eliminado con todo su historial.");
     }
 
     public const PARENTESCOS = ['Madre', 'Padre', 'Abuelo(a)', 'Tío(a)', 'Hermano(a)', 'Tutor legal', 'Otro'];

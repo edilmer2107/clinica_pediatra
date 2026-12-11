@@ -20,6 +20,7 @@ class User extends Authenticatable
     use HasApiTokens, HasFactory, HasRoles, Notifiable;
 
     public const ROLES = [
+        'superadmin' => 'Superadministrador',
         'administrador' => 'Administrador',
         'medico' => 'Médico pediatra',
         'enfermeria' => 'Enfermería',
@@ -49,8 +50,17 @@ class User extends Authenticatable
         return $this->hasRole('tutor');
     }
 
+    /** Superadministrador: acceso total y cuenta protegida frente a otros usuarios. */
+    public function esSuperadmin(): bool
+    {
+        return $this->hasRole('superadmin');
+    }
+
     public function rolPrincipal(): string
     {
+        if ($this->esSuperadmin()) {
+            return self::ROLES['superadmin'];
+        }
         $rol = $this->getRoleNames()->first();
 
         return self::ROLES[$rol] ?? 'Sin rol';
